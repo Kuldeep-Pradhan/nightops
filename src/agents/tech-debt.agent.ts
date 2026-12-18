@@ -26,18 +26,32 @@ export function scoreSonarIssue(issue: SonarIssue): number {
   return TYPE_WEIGHT[issue.type] + SEVERITY_WEIGHT[issue.severity];
 }
 
+function trimHyphens(value: string): string {
+  let start = 0;
+  let end = value.length;
+  while (start < end && value.charCodeAt(start) === 45) {
+    start += 1;
+  }
+  while (end > start && value.charCodeAt(end - 1) === 45) {
+    end -= 1;
+  }
+  return value.slice(start, end);
+}
+
 export function buildDeterministicTaskId(filePath: string, issueKeys: readonly string[]): string {
   const normalized = normalizeRepoFilePath(filePath);
-  const slug = normalized
+  const withoutExt = normalized.includes(".")
+    ? normalized.slice(0, normalized.lastIndexOf("."))
+    : normalized;
+  const rawSlug = withoutExt
     .replace(/^src\//, "")
-    .replace(/\.[^.]+$/, "")
     .replace(/[^a-zA-Z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .toLowerCase()
-    .slice(0, 32);
+    .toLowerCase();
+  const slug = trimHyphens(rawSlug).slice(0, 32);
+  const orderedKeys = [...issueKeys].sort((a, b) => a.localeCompare(b));
   const digest = crypto
     .createHash("sha256")
-    .update(`${normalized}::${[...issueKeys].sort().join(",")}`)
+    .update(`${normalized}::${orderedKeys.join(",")}`)
     .digest("hex")
     .slice(0, 8);
   return `task-${slug || "file"}-${digest}`;

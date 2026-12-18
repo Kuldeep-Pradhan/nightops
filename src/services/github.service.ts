@@ -76,8 +76,8 @@ export interface OctokitLike {
   };
 }
 
-const FILE_MARKER_REGEX = /<!--\s*nightops-file:\s*([^\s>]+)\s*-->/gi;
-const ISSUES_MARKER_REGEX = /<!--\s*nightops-issues:\s*([^>]+?)\s*-->/gi;
+const FILE_MARKER_PREFIX = "<!-- nightops-file:";
+const ISSUES_MARKER_PREFIX = "<!-- nightops-issues:";
 
 export function buildPrMetadataFooter(
   filePath: string,
@@ -103,14 +103,17 @@ export function extractMarkersFromPrBody(body: string | null | undefined): {
   const files = new Set<string>();
   const issueKeys = new Set<string>();
 
-  for (const match of body.matchAll(FILE_MARKER_REGEX)) {
-    if (match[1]) {
-      files.add(normalizeRepoFilePath(match[1]));
-    }
-  }
-  for (const match of body.matchAll(ISSUES_MARKER_REGEX)) {
-    if (match[1]) {
-      for (const key of match[1].split(",")) {
+  for (const rawLine of body.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    const lower = line.toLowerCase();
+    if (lower.startsWith(FILE_MARKER_PREFIX) && line.endsWith("-->")) {
+      const inner = line.slice(FILE_MARKER_PREFIX.length, -3).trim();
+      if (inner) {
+        files.add(normalizeRepoFilePath(inner));
+      }
+    } else if (lower.startsWith(ISSUES_MARKER_PREFIX) && line.endsWith("-->")) {
+      const inner = line.slice(ISSUES_MARKER_PREFIX.length, -3).trim();
+      for (const key of inner.split(",")) {
         const trimmed = key.trim();
         if (trimmed) {
           issueKeys.add(trimmed);

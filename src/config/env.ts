@@ -80,6 +80,14 @@ export interface NightOpsConfig {
   readonly morningReportWebhookUrl: string;
 }
 
+function trimTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return url.slice(0, end);
+}
+
 export function loadConfig(envSource: NodeJS.ProcessEnv = process.env): NightOpsConfig {
   const parsed = RawEnvSchema.parse(envSource);
   const apiKey = (parsed.GEMINI_API_KEY || parsed.GOOGLE_API_KEY).trim();
@@ -99,7 +107,7 @@ export function loadConfig(envSource: NodeJS.ProcessEnv = process.env): NightOps
     targetLocalCloneDir: path.resolve(parsed.TARGET_LOCAL_CLONE_DIR),
 
     sonarToken: parsed.SONAR_TOKEN.trim(),
-    sonarBaseUrl: parsed.SONAR_BASE_URL.replace(/\/+$/, ""),
+    sonarBaseUrl: trimTrailingSlashes(parsed.SONAR_BASE_URL),
     targetSonarOrganization: parsed.TARGET_SONAR_ORGANIZATION.trim(),
     targetSonarProjectKey: parsed.TARGET_SONAR_PROJECT_KEY.trim(),
 

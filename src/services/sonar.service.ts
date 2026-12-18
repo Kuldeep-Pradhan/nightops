@@ -82,6 +82,14 @@ export function extractFilePathFromComponent(component: string, projectKey: stri
   return normalizeRepoFilePath(stripped);
 }
 
+function stripTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return url.slice(0, end);
+}
+
 export class SonarService {
   private readonly baseUrl: string;
   private readonly token: string;
@@ -96,7 +104,7 @@ export class SonarService {
     projectKey: string;
     fetchImpl?: FetchLike;
   }) {
-    this.baseUrl = options.baseUrl.replace(/\/+$/, "");
+    this.baseUrl = stripTrailingSlashes(options.baseUrl);
     this.token = options.token;
     this.organization = options.organization;
     this.projectKey = options.projectKey;
