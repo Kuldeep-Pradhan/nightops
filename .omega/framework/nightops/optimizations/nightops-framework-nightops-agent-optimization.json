@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "nightops-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "nightops",
+            "bundleId": "nightops-framework",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/nightops.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/nightops-framework-nightops-agent-eval.json"
+  ],
+  "id": "nightops-framework-nightops-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "nightops",
+        "bundleId": "nightops-framework",
+        "optimizer": "agent"
+      }
+    }
+  }
+}

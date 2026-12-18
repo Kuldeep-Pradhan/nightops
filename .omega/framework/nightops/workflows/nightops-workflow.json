@@ -1,0 +1,225 @@
+{
+  "description": "Engineering agent generated from builder brief. Signals: governed. Brief: Autonomous overnight SonarQube tech-debt maintenance crew using Omega and Tirion",
+  "edges": [
+    {
+      "id": "input-agent",
+      "kind": "next",
+      "source": "input",
+      "target": "agent"
+    },
+    {
+      "id": "agent-approval",
+      "kind": "next",
+      "source": "agent",
+      "target": "approval"
+    },
+    {
+      "id": "approval-final",
+      "kind": "next",
+      "source": "approval",
+      "target": "final"
+    }
+  ],
+  "entryNodeIds": [
+    "input"
+  ],
+  "id": "nightops-workflow",
+  "metadata": {
+    "agentId": "nightops",
+    "briefSignals": [
+      "governed"
+    ],
+    "handoffs": [],
+    "modalities": [
+      "text",
+      "file",
+      "event"
+    ],
+    "omegaSchemaArtifactKind": "workflow",
+    "omegaSchemaVersion": "2026-05-25",
+    "skills": [],
+    "source": "omega-init",
+    "tools": []
+  },
+  "name": "NightOps Workflow",
+  "nodes": [
+    {
+      "description": "Initial request or multimodal turn.",
+      "id": "input",
+      "kind": "input",
+      "label": "User input"
+    },
+    {
+      "config": {
+        "agent": {
+          "description": "Engineering agent generated from builder brief. Signals: governed. Brief: Autonomous overnight SonarQube tech-debt maintenance crew using Omega and Tirion",
+          "guardrails": [
+            {
+              "builtin": "secrets",
+              "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+              "id": "no-secrets",
+              "severity": "block"
+            },
+            {
+              "description": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
+              "id": "approval-for-external-actions",
+              "severity": "warn"
+            }
+          ],
+          "handoffs": [
+            "human-reviewer"
+          ],
+          "id": "nightops",
+          "instructions": "Operate as Autonomous Overnight Sonarqube Tech-debt Maintenance Agent. User goal: Autonomous overnight SonarQube tech-debt maintenance crew using Omega and Tirion. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions. For terminal work, inspect first, edit minimally, run targeted verification, and preserve unrelated user changes.",
+          "learning": {
+            "minConfidence": 0.84,
+            "mode": "supervised",
+            "promoteAfter": 4,
+            "reviewRequiredFor": [
+              "safety",
+              "procedure",
+              "code-review",
+              "external-action"
+            ],
+            "scopes": [
+              "agent",
+              "workspace"
+            ]
+          },
+          "memory": {
+            "contextBudget": 1800,
+            "enabled": true,
+            "kinds": [
+              "semantic",
+              "procedural",
+              "episodic"
+            ],
+            "scopes": [
+              "agent",
+              "workspace",
+              "session"
+            ],
+            "tags": [
+              "engineering",
+              "governed"
+            ],
+            "topK": 12,
+            "writeAssistantMessages": true,
+            "writeUserMessages": true
+          },
+          "metadata": {
+            "omegaBuilderBrief": {
+              "brief": "Autonomous overnight SonarQube tech-debt maintenance crew using Omega and Tirion",
+              "category": "engineering",
+              "guardrails": [
+                "no-secrets",
+                "approval-for-external-actions"
+              ],
+              "handoffs": [
+                "human-reviewer"
+              ],
+              "recommendedHandoffs": [
+                "human-reviewer"
+              ],
+              "recommendedSkills": [
+                "repo-inspection",
+                "test-driven-debugging",
+                "approval-aware-execution"
+              ],
+              "recommendedTools": [
+                "terminal_exec",
+                "terminal_read",
+                "terminal_write",
+                "terminal_list",
+                "approval_request"
+              ],
+              "signals": [
+                "governed"
+              ],
+              "skills": [
+                "repo-inspection",
+                "test-driven-debugging",
+                "approval-aware-execution"
+              ],
+              "source": "brief-compiler",
+              "tools": [
+                "terminal_exec",
+                "terminal_read",
+                "terminal_write",
+                "terminal_list",
+                "approval_request"
+              ]
+            },
+            "omegaInit": {
+              "brief": "Autonomous overnight SonarQube tech-debt maintenance crew using Omega and Tirion",
+              "generatedAt": "2026-12-18T06:31:01.694Z",
+              "sandboxMode": "local",
+              "source": "omega init"
+            },
+            "omegaSchemaArtifactKind": "agent_spec",
+            "omegaSchemaVersion": "2026-05-25"
+          },
+          "modalities": [
+            "text",
+            "file",
+            "event"
+          ],
+          "model": "echo",
+          "name": "NightOps",
+          "sandbox": {
+            "commandAllowlist": [
+              "node",
+              "python3",
+              "pnpm",
+              "npm",
+              "git",
+              "rg"
+            ],
+            "inheritEnv": false,
+            "mode": "local",
+            "network": "none",
+            "root": ".omega/workspace",
+            "timeoutMs": 120000
+          },
+          "skills": [
+            "repo-inspection",
+            "test-driven-debugging",
+            "approval-aware-execution"
+          ],
+          "tools": [
+            "terminal_exec",
+            "terminal_read",
+            "terminal_write",
+            "terminal_list",
+            "approval_request"
+          ]
+        }
+      },
+      "description": "Engineering agent generated from builder brief. Signals: governed. Brief: Autonomous overnight SonarQube tech-debt maintenance crew using Omega and Tirion",
+      "id": "agent",
+      "kind": "agent",
+      "label": "NightOps"
+    },
+    {
+      "config": {
+        "approvalId": "policy-approval",
+        "reason": "Review the draft before external action or publication.",
+        "required": true
+      },
+      "description": "Human or policy gate before final output reaches production.",
+      "id": "approval",
+      "kind": "approval",
+      "label": "Policy approval"
+    },
+    {
+      "config": {
+        "inputFrom": "nodes.agent"
+      },
+      "description": "Stable workflow result returned to callers.",
+      "id": "final",
+      "kind": "output",
+      "label": "Final output"
+    }
+  ],
+  "outputNodeId": "final"
+}

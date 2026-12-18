@@ -1,0 +1,35 @@
+{
+  "name": "nightops",
+  "version": "1.0.0",
+  "description": "NightOps — Autonomous overnight SonarQube tech-debt maintenance crew built with Tirion and Omega",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "shift": "tsx src/index.ts --shift-hours 6.5",
+    "shift:once": "tsx src/index.ts --once",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "validate:omega": "omega validate --spec omega.agent.json --json"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-memory": "1.5.0",
+    "@future-agi/omega-sdk": "1.5.0",
+    "@octokit/rest": "^22.0.0",
+    "dotenv": "^16.5.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "@vitest/coverage-v8": "^3.2.4",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/nightops.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/nightops.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "nightops-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "role": "baseline",
+            "workflowId": "nightops-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/nightops-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "nightops-framework-nightops-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "nightops-framework",
+        "optimizer": "workflow",
+        "workflowId": "nightops-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/nightops-framework-nightops-workflow-workflow-eval.json"
+  ]
+}

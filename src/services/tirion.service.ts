@@ -1,0 +1,374 @@
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import {
+  CommandSubagentRunner,
+  createShellSubagentProfile,
+  FileSubagentSessionStore,
+  SubagentSupervisor
+} from "@future-agi/omega-core/subagents";
+import type {
+  Sandbox,
+  SandboxCommandResult,
+  SandboxRunCommand
+} from "@future-agi/omega-core";
+import type {
+  FileMaintenanceTask,
+  TirionExecutionOutcome,
+  TokenUsage
+} from "../models/maintenance-task.js";
+
+export interface TirionRunRequest {
+  readonly task: FileMaintenanceTask;
+  readonly worktreePath: string;
+  readonly attempt: number;
+  readonly previousFeedback?: string;
+  readonly onPidAssigned?: (pid: number) => void;
+}
+
+export interface TirionRunnerPort {
+  executeTask(request: TirionRunRequest): Promise<TirionExecutionOutcome>;
+}
+
+export function buildTirionPrompt(request: TirionRunRequest): string {
+  const issueLines = request.task.issues
+    .map(
+      (issue, idx) =>
+        `${idx + 1}. [${issue.type} / ${issue.severity}] Rule ${issue.rule}${
+          issue.line ? ` (line ${issue.line})` : ""
+        }: ${issue.message}`
+    )
+    .join("\n");
+
+  const retryBlock = request.previousFeedback
+    ? [
+        "",
+        "PREVIOUS ATTEMPT FAILED VERIFICATION — FIX THIS ERROR:",
+        request.previousFeedback.slice(0, 2000)
+      ].join("\n")
+    : "";
+
+  return [
+    "You are NightOps Coding Worker operating inside an isolated Node.js TypeScript git worktree.",
+    `Target file to remediate: ${request.task.filePath}`,
+    "",
+    "Assigned SonarQube findings in this file:",
+    issueLines,
+    retryBlock,
+    "",
+    "Strict Engineering Requirements:",
+    `1. Inspect ${request.task.filePath} and existing tests under tests/.`,
+    "2. Implement the smallest, safest, idiomatic TypeScript fix that resolves every listed SonarQube finding while preserving intended domain behavior.",
+    "3. Add or update focused unit tests in tests/ covering the fixed behavior and edge cases.",
+    "4. Run `npm test` and `npm run build` to verify everything passes.",
+    "5. NEVER add `// NOSONAR`, `@ts-ignore`, `@ts-expect-error`, `eslint-disable`, `.skip(`, or `.only(`.",
+    "6. NEVER modify `.github/`, `sonar-project.properties`, `package.json`, or `tsconfig.json`.",
+    "7. Do NOT run `git commit` or `git push`.",
+    "8. Reply with a concise 2-4 sentence summary of the root cause, the fix applied, and tests added."
+  ]
+    .filter((line) => line !== undefined)
+    .join("\n");
+}
+
+export function parseTirionResultJson(rawText: string, fallbackSummary = ""): {
+  sessionId?: string;
+  summary: string;
+  tokenUsage: TokenUsage;
+} {
+  const defaultUsage: TokenUsage = { inputTokens: 0, outputTokens: 0, costUsd: 0 };
+  const trimmed = rawText.trim();
+  if (!trimmed) {
+    return { summary: fallbackSummary || "No output returned by Tirion.", tokenUsage: defaultUsage };
+  }
+
+  try {
+    const parsed = JSON.parse(trimmed) as Record<string, unknown>;
+    const sessionId =
+      typeof parsed.session_id === "string"
+        ? parsed.session_id
+        : typeof parsed.sessionId === "string"
+          ? parsed.sessionId
+          : undefined;
+
+    const summary =
+      typeof parsed.final_text === "string" && parsed.final_text.trim()
+        ? parsed.final_text.trim()
+        : typeof parsed.finalText === "string" && parsed.finalText.trim()
+          ? parsed.finalText.trim()
+          : typeof parsed.summary === "string" && parsed.summary.trim()
+            ? parsed.summary.trim()
+            : fallbackSummary || trimmed.slice(0, 600);
+
+    const usageObj =
+      parsed.usage && typeof parsed.usage === "object"
+        ? (parsed.usage as Record<string, unknown>)
+        : {};
+    const inputTokens = Number(
+      usageObj.input_tokens ?? usageObj.inputTokens ?? usageObj.prompt_tokens ?? 0
+    );
+    const outputTokens = Number(
+      usageObj.output_tokens ?? usageObj.outputTokens ?? usageObj.completion_tokens ?? 0
+    );
+    const costUsd = Number(
+      usageObj.cost_usd ?? usageObj.costUsd ?? usageObj.total_cost_usd ?? 0
+    );
+
+    return {
+      ...(sessionId ? { sessionId } : {}),
+      summary,
+      tokenUsage: {
+        inputTokens: Number.isFinite(inputTokens) && inputTokens > 0 ? Math.floor(inputTokens) : 0,
+        outputTokens: Number.isFinite(outputTokens) && outputTokens > 0 ? Math.floor(outputTokens) : 0,
+        costUsd: Number.isFinite(costUsd) && costUsd > 0 ? costUsd : 0
+      }
+    };
+  } catch {
+    return {
+      summary: fallbackSummary || trimmed.slice(0, 600),
+      tokenUsage: defaultUsage
+    };
+  }
+}
+
+export class TirionService implements TirionRunnerPort {
+  private readonly tirionBin: string;
+  private readonly providerProfile: string;
+  private readonly model: string;
+  private readonly apiKey: string;
+  private readonly timeoutSeconds: number;
+  private readonly supervisor: SubagentSupervisor;
+  private readonly tempDir: string;
+  private readonly mcpConfigJson?: string;
+
+  constructor(options: {
+    tirionBin: string;
+    providerProfile: string;
+    model: string;
+    apiKey: string;
+    timeoutSeconds: number;
+    sessionsStorePath: string;
+    mcpConfigJson?: string;
+  }) {
+    this.tirionBin = options.tirionBin;
+    this.providerProfile = options.providerProfile;
+    this.model = options.model;
+    this.apiKey = options.apiKey;
+    this.timeoutSeconds = options.timeoutSeconds;
+    this.mcpConfigJson = options.mcpConfigJson;
+    this.tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "nightops-tirion-"));
+
+    fs.mkdirSync(path.dirname(options.sessionsStorePath), { recursive: true });
+    const store = new FileSubagentSessionStore(options.sessionsStorePath);
+    const runner = new CommandSubagentRunner({
+      defaultTimeoutMs: (options.timeoutSeconds + 30) * 1000,
+      previewChars: 2000
+    });
+    this.supervisor = new SubagentSupervisor({
+      runner,
+      store,
+      supervisorId: "nightops-tirion-supervisor",
+      maxDepth: 2,
+      maxConcurrent: 2
+    });
+  }
+
+  async sweepOrphanedSessions(): Promise<number> {
+    const swept = await this.supervisor.sweepStaleSessions(
+      "NightOps startup crash-recovery sweep"
+    );
+    return swept.length;
+  }
+
+  dispose(): void {
+    this.supervisor.dispose();
+  }
+
+  private buildChildEnv(): Record<string, string> {
+    const env: Record<string, string> = {};
+    for (const [key, val] of Object.entries(process.env)) {
+      if (typeof val === "string") {
+        env[key] = val;
+      }
+    }
+    if (this.apiKey) {
+      env.GEMINI_API_KEY = this.apiKey;
+      env.GOOGLE_API_KEY = this.apiKey;
+      env.TIRION_GOOGLE_KEY = this.apiKey;
+    }
+    return env;
+  }
+
+  private buildCliArgs(
+    worktreePath: string,
+    promptFilePath: string,
+    resultFilePath: string
+  ): string[] {
+    const args: string[] = [
+      "--in-process",
+      "--cd",
+      worktreePath,
+      "--access",
+      "workspace",
+      "--prompt-permission-mode",
+      "auto-approve-ask",
+      "--no-subagents",
+      "--no-memory-auto-save",
+      "--ephemeral",
+      "--max-model-requests",
+      "25",
+      "--timeout",
+      String(this.timeoutSeconds),
+      "--format",
+      "result-json",
+      "--result-file",
+      resultFilePath
+    ];
+
+    if (this.providerProfile) {
+      args.push("--build-provider-profile", this.providerProfile);
+    }
+    if (this.model) {
+      args.push("--build-base-model", this.model);
+    }
+    if (this.mcpConfigJson) {
+      args.push("--mcp-config", this.mcpConfigJson);
+    }
+
+    args.push("--prompt", `@${promptFilePath}`);
+    return args;
+  }
+
+  async executeTask(request: TirionRunRequest): Promise<TirionExecutionOutcome> {
+    const stamp = `${request.task.taskId}-a${request.attempt}-${Date.now()}`;
+    const promptFilePath = path.join(this.tempDir, `${stamp}-prompt.md`);
+    const resultFilePath = path.join(this.tempDir, `${stamp}-result.json`);
+    const promptText = buildTirionPrompt(request);
+    fs.writeFileSync(promptFilePath, promptText, "utf8");
+
+    const args = this.buildCliArgs(request.worktreePath, promptFilePath, resultFilePath);
+    const childEnv = this.buildChildEnv();
+
+    const profile = createShellSubagentProfile({
+      id: `tirion-${request.task.taskId}`,
+      name: "Tirion Headless Coding Worker",
+      runtime: "code-agent",
+      command: this.tirionBin,
+      args,
+      cwd: request.worktreePath,
+      timeoutMs: (this.timeoutSeconds + 30) * 1000,
+      description: `Fix SonarQube issues in ${request.task.filePath}`
+    });
+
+    // Bridge custom PID-capturing Sandbox into Omega's SubagentSupervisor so Omega records full session evidence while LedgerStore records the live OS PID for SIGKILL recovery!
+    const pidCapturingSandbox: Sandbox = {
+      mode: "local",
+      readFile: async (p: string) =>
+        fs.promises.readFile(path.resolve(request.worktreePath, p), "utf8"),
+      writeFile: async (p: string, c: string) => {
+        await fs.promises.writeFile(path.resolve(request.worktreePath, p), c, "utf8");
+      },
+      listFiles: async (p: string) =>
+        fs.promises.readdir(path.resolve(request.worktreePath, p)),
+      run: async (cmdSpec: SandboxRunCommand): Promise<SandboxCommandResult> =>
+        new Promise((resolve) => {
+          const isCmdScript =
+            process.platform === "win32" && /\.(cmd|bat)$/i.test(cmdSpec.command);
+          const child = spawn(cmdSpec.command, [...(cmdSpec.args ?? [])], {
+            cwd: cmdSpec.cwd
+              ? path.resolve(request.worktreePath, cmdSpec.cwd)
+              : request.worktreePath,
+            env: { ...childEnv, ...(cmdSpec.env ?? {}) },
+            stdio: ["ignore", "pipe", "pipe"],
+            detached: process.platform !== "win32",
+            shell: isCmdScript,
+            windowsHide: true
+          });
+
+          if (child.pid && request.onPidAssigned) {
+            request.onPidAssigned(child.pid);
+          }
+
+          let stdout = "";
+          let stderr = "";
+          let timedOut = false;
+
+          const effectiveTimeout =
+            cmdSpec.timeoutMs && cmdSpec.timeoutMs > 0
+              ? cmdSpec.timeoutMs
+              : (this.timeoutSeconds + 30) * 1000;
+
+          const timer = setTimeout(() => {
+            timedOut = true;
+            child.kill("SIGTERM");
+          }, effectiveTimeout);
+
+          child.stdout?.on("data", (chunk: Buffer) => {
+            stdout += chunk.toString("utf8");
+          });
+          child.stderr?.on("data", (chunk: Buffer) => {
+            stderr += chunk.toString("utf8");
+          });
+
+          child.on("close", (code) => {
+            clearTimeout(timer);
+            resolve({
+              exitCode: timedOut ? 143 : (code ?? 1),
+              stdout,
+              stderr,
+              timedOut
+            });
+          });
+
+          child.on("error", (err) => {
+            clearTimeout(timer);
+            resolve({
+              exitCode: 1,
+              stdout,
+              stderr: `${stderr}\n${err.message}`.trim(),
+              timedOut: false
+            });
+          });
+        })
+    };
+
+    try {
+      const startedRecord = await this.supervisor.start({
+        task: `Remediate ${request.task.filePath}`,
+        profile,
+        sandbox: pidCapturingSandbox,
+        cwd: request.worktreePath,
+        env: childEnv,
+        timeoutMs: (this.timeoutSeconds + 30) * 1000
+      });
+      const finishedRecord = await this.supervisor.wait(startedRecord.id);
+      const subResult = finishedRecord.result;
+
+      const resultPayload = fs.existsSync(resultFilePath)
+        ? fs.readFileSync(resultFilePath, "utf8")
+        : (subResult?.stdout ?? "");
+
+      const parsed = parseTirionResultJson(
+        resultPayload,
+        subResult?.stderr?.slice(0, 400) ?? ""
+      );
+      const exitCode = subResult?.exitCode ?? 1;
+      const timedOut = Boolean(subResult?.timedOut || exitCode === 143);
+
+      return {
+        ok: exitCode === 0 && !timedOut,
+        exitCode,
+        ...(parsed.sessionId ? { sessionId: parsed.sessionId } : {}),
+        summary: parsed.summary,
+        tokenUsage: parsed.tokenUsage,
+        timedOut
+      };
+    } finally {
+      for (const tempFile of [promptFilePath, resultFilePath]) {
+        if (fs.existsSync(tempFile)) {
+          fs.rmSync(tempFile, { force: true });
+        }
+      }
+    }
+  }
+}
