@@ -16,9 +16,9 @@ function resolveDefaultTirionBin(): string {
 const RawEnvSchema = z.object({
   GEMINI_API_KEY: z.string().optional().default(""),
   GOOGLE_API_KEY: z.string().optional().default(""),
-  OMEGA_MODEL: z.string().optional().default("google:gemini-2.5-flash"),
+  OMEGA_MODEL: z.string().optional().default("google:gemini-3.5-flash-lite"),
   TIRION_PROVIDER_PROFILE: z.string().optional().default("google"),
-  TIRION_MODEL: z.string().optional().default("gemini-2.5-flash"),
+  TIRION_MODEL: z.string().optional().default("gemini-3.5-flash-lite"),
   TIRION_BIN: z.string().optional().default(""),
 
   GITHUB_TOKEN: z.string().optional().default(""),

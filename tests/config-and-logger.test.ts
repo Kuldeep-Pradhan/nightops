@@ -29,7 +29,7 @@ describe("env configuration and secret-redacting logger", () => {
       GITHUB_TOKEN: "ghp_1234567890abcdefghijklmnop",
       SONAR_TOKEN: "squ_0123456789abcdef0123456789abcdef"
     });
-    expect(liveCfg.omegaModel).toBe("google:gemini-2.5-flash");
+    expect(liveCfg.omegaModel).toBe("google:gemini-3.5-flash-lite");
     const secrets = collectKnownSecrets(liveCfg);
     expect(secrets).toHaveLength(3);
   });

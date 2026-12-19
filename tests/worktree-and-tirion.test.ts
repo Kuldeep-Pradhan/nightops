@@ -172,7 +172,7 @@ if (idx !== -1 && args[idx + 1]) {
     const service = new TirionService({
       tirionBin: wrapperPath,
       providerProfile: "google",
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       apiKey: "test-gemini-key",
       timeoutSeconds: 30,
       sessionsStorePath: path.join(root, "sessions.json")

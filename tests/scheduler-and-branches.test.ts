@@ -33,8 +33,8 @@ describe("Shift scheduler fault isolation, async SonarQube gate follow-up, and r
     expect(isRateLimitOrTransientError(new Error("ETIMEDOUT upstream"))).toBe(true);
     expect(isRateLimitOrTransientError(new Error("SyntaxError: invalid token"))).toBe(false);
 
-    const providerResolved = resolveOmegaProvider("google:gemini-2.5-flash", "AIzaFakeKey1234567890");
-    expect(providerResolved.modelId).toBe("google:gemini-2.5-flash");
+    const providerResolved = resolveOmegaProvider("google:gemini-3.5-flash-lite", "AIzaFakeKey1234567890");
+    expect(providerResolved.modelId).toBe("google:gemini-3.5-flash-lite");
 
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "nightops-sched-"));
     tempDirs.push(root);
