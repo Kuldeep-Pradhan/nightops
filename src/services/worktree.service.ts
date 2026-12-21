@@ -86,15 +86,15 @@ export function killProcessTree(pid: number): boolean {
         windowsHide: true,
         env: { ...process.env, PATH: SAFE_SYSTEM_PATH }
       });
+      for (let i = 0; i < 15 && isProcessAlive(pid); i += 1) {
+        sleepSyncMs(100);
+      }
     } else {
       try {
         process.kill(-pid, "SIGKILL");
       } catch {
         process.kill(pid, "SIGKILL");
       }
-    }
-    for (let i = 0; i < 15 && isProcessAlive(pid); i += 1) {
-      sleepSyncMs(100);
     }
     return true;
   } catch {

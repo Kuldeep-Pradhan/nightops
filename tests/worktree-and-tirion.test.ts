@@ -25,7 +25,7 @@ describe("WorktreeService andOmega-supervised TirionService", () => {
     }
   });
 
-  it("creates isolated git worktrees, links node_modules, captures diffs, commits, and cleans up", () => {
+  it("creates isolated git worktrees, links node_modules, captures diffs, commits, and cleans up", async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "nightops-wt-test-"));
     tempDirs.push(root);
 
@@ -101,8 +101,12 @@ describe("WorktreeService andOmega-supervised TirionService", () => {
     });
     expect(sleeper.pid).toBeDefined();
     if (sleeper.pid) {
+      const exitedPromise = new Promise<void>((resolve) => {
+        sleeper.once("exit", () => resolve());
+      });
       expect(isProcessAlive(sleeper.pid)).toBe(true);
       expect(killProcessTree(sleeper.pid)).toBe(true);
+      await exitedPromise;
       expect(isProcessAlive(sleeper.pid)).toBe(false);
     }
 
@@ -251,6 +255,10 @@ if (idx !== -1 && args[idx + 1]) {
     expect(outcome.sessionId).toBe("sess_mock_99");
     expect(outcome.summary).toContain("Applied safe fix");
     expect(capturedPid).toBeGreaterThan(0);
+
+    // Ensure subagent-sessions.json NEVER stores secret API keys on disk!
+    const persistedSessions = fs.readFileSync(path.join(root, "sessions.json"), "utf8");
+    expect(persistedSessions).not.toContain("test-gemini-key");
 
     const swept = await service.sweepOrphanedSessions();
     expect(swept).toBe(0);

@@ -360,12 +360,13 @@ export class TirionService implements TirionRunnerPort {
     };
 
     try {
+      // Never pass secret-bearing childEnv into supervisor.start (which persists env to subagent-sessions.json);
+      // pidCapturingSandbox injects childEnv directly into the ephemeral child process memory only.
       const startedRecord = await this.supervisor.start({
         task: `Remediate ${request.task.filePath}`,
         profile,
         sandbox: pidCapturingSandbox,
         cwd: request.worktreePath,
-        env: childEnv,
         timeoutMs: (this.timeoutSeconds + 30) * 1000
       });
       const finishedRecord = await this.supervisor.wait(startedRecord.id);
