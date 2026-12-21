@@ -28,6 +28,18 @@ export function isRateLimitOrTransientError(error: unknown): boolean {
   );
 }
 
+export function isFatalAuthenticationError(error: unknown): boolean {
+  const status =
+    error !== null && typeof error === "object" && "status" in error
+      ? Number((error as { status?: unknown }).status)
+      : Number.NaN;
+  if (status === 401 || status === 403) {
+    return true;
+  }
+  const msg = error instanceof Error ? error.message : String(error);
+  return /\b(401|403|Bad credentials|Unauthorized|authentication failed)\b/i.test(msg);
+}
+
 export async function runNightShift(
   deps: CycleDependencies,
   options: ShiftRunOptions = {}
@@ -82,6 +94,14 @@ export async function runNightShift(
       );
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
+      if (isFatalAuthenticationError(err)) {
+        deps.logger.error(
+          "shift.auth_failure",
+          `Fatal authentication error on cycle #${cycleNumber} (${message}). Refresh GITHUB_TOKEN / SONAR_TOKEN in .env before starting the shift.`,
+          { cycle: cycleNumber }
+        );
+        throw err;
+      }
       if (isRateLimitOrTransientError(err)) {
         consecutiveTransientErrors += 1;
         const backoffMs = Math.min(300_000, 30_000 * 2 ** (consecutiveTransientErrors - 1));

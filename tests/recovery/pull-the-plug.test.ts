@@ -259,9 +259,6 @@ describe("End-to-End Pull-the-Plug Crash Recovery & Two-Layer Omega Workflow", (
     // === PHASE 1: Run Cycle 1 to completion (fixes 01-pricing.ts and opens PR #1) ===
     const deps1 = makeDeps();
     await runNightShift(deps1, { once: true });
-    if (openedPrs.length !== 1) {
-      console.error("PHASE 1 LOGS:", JSON.stringify(deps1.logger.readAll(), null, 2));
-    }
     expect(openedPrs).toHaveLength(1);
     expect(tirionCallsByFile["src/modules/01-pricing.ts"]).toBe(1);
 

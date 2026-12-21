@@ -71,6 +71,12 @@ export function buildTirionPrompt(request: TirionRunRequest): string {
     .join("\n");
 }
 
+function cleanTirionSummaryText(text: string): string {
+  return text
+    .replace(/Tirion runtime access rules revision \d+, not written by the user:[\s\S]*$/i, "")
+    .trim();
+}
+
 export function parseTirionResultJson(rawText: string, fallbackSummary = ""): {
   sessionId?: string;
   summary: string;
@@ -91,7 +97,7 @@ export function parseTirionResultJson(rawText: string, fallbackSummary = ""): {
           ? parsed.sessionId
           : undefined;
 
-    const summary =
+    const rawSummary =
       typeof parsed.final_text === "string" && parsed.final_text.trim()
         ? parsed.final_text.trim()
         : typeof parsed.finalText === "string" && parsed.finalText.trim()
@@ -99,20 +105,46 @@ export function parseTirionResultJson(rawText: string, fallbackSummary = ""): {
           : typeof parsed.summary === "string" && parsed.summary.trim()
             ? parsed.summary.trim()
             : fallbackSummary || trimmed.slice(0, 600);
+    const summary = cleanTirionSummaryText(rawSummary) || fallbackSummary || "Completed task.";
 
-    const usageObj =
+    const rootUsage =
       parsed.usage && typeof parsed.usage === "object"
         ? (parsed.usage as Record<string, unknown>)
         : {};
+    const nestedUsage =
+      rootUsage.session && typeof rootUsage.session === "object"
+        ? (rootUsage.session as Record<string, unknown>)
+        : rootUsage.turn && typeof rootUsage.turn === "object"
+          ? (rootUsage.turn as Record<string, unknown>)
+          : rootUsage;
+
     const inputTokens = Number(
-      usageObj.input_tokens ?? usageObj.inputTokens ?? usageObj.prompt_tokens ?? 0
+      nestedUsage.input_tokens ??
+        nestedUsage.inputTokens ??
+        nestedUsage.prompt_tokens ??
+        rootUsage.input_tokens ??
+        0
     );
     const outputTokens = Number(
-      usageObj.output_tokens ?? usageObj.outputTokens ?? usageObj.completion_tokens ?? 0
+      nestedUsage.output_tokens ??
+        nestedUsage.outputTokens ??
+        nestedUsage.completion_tokens ??
+        rootUsage.output_tokens ??
+        0
     );
-    const costUsd = Number(
-      usageObj.cost_usd ?? usageObj.costUsd ?? usageObj.total_cost_usd ?? 0
+    const rawUsdMicros = Number(
+      nestedUsage.estimated_usd_micros ?? rootUsage.estimated_usd_micros ?? Number.NaN
     );
+    const directCostUsd = Number(
+      nestedUsage.cost_usd ??
+        nestedUsage.costUsd ??
+        nestedUsage.total_cost_usd ??
+        rootUsage.cost_usd ??
+        0
+    );
+    const costUsd = Number.isFinite(rawUsdMicros) && rawUsdMicros >= 0
+      ? rawUsdMicros / 1_000_000
+      : directCostUsd;
 
     return {
       ...(sessionId ? { sessionId } : {}),
@@ -125,7 +157,7 @@ export function parseTirionResultJson(rawText: string, fallbackSummary = ""): {
     };
   } catch {
     return {
-      summary: fallbackSummary || trimmed.slice(0, 600),
+      summary: cleanTirionSummaryText(fallbackSummary || trimmed.slice(0, 600)),
       tokenUsage: defaultUsage
     };
   }

@@ -15,6 +15,32 @@ export interface WorktreeDiffSnapshot {
   readonly diffText: string;
 }
 
+function resolveFixedBinary(candidates: readonly string[], fallback: string): string {
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return fallback;
+}
+
+const GIT_EXECUTABLE =
+  process.platform === "win32"
+    ? resolveFixedBinary(
+        [
+          "C:\\Program Files\\Git\\cmd\\git.exe",
+          "C:\\Program Files\\Git\\bin\\git.exe"
+        ],
+        "git.exe"
+      )
+    : resolveFixedBinary(["/usr/bin/git", "/usr/local/bin/git", "/opt/homebrew/bin/git"], "git");
+
+const TASKKILL_EXECUTABLE = "C:\\Windows\\System32\\taskkill.exe";
+const SAFE_SYSTEM_PATH =
+  process.platform === "win32"
+    ? "C:\\Windows\\System32;C:\\Windows;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs"
+    : "/usr/local/bin:/usr/bin:/bin";
+
 export function isProcessAlive(pid: number): boolean {
   if (!Number.isInteger(pid) || pid <= 0) {
     return false;
@@ -33,9 +59,10 @@ export function killProcessTree(pid: number): boolean {
   }
   try {
     if (process.platform === "win32") {
-      spawnSync("taskkill", ["/F", "/T", "/PID", String(pid)], {
+      spawnSync(TASKKILL_EXECUTABLE, ["/F", "/T", "/PID", String(pid)], {
         stdio: "ignore",
-        windowsHide: true
+        windowsHide: true,
+        env: { ...process.env, PATH: SAFE_SYSTEM_PATH }
       });
     } else {
       try {
@@ -51,11 +78,12 @@ export function killProcessTree(pid: number): boolean {
 }
 
 function runGit(cwd: string, args: readonly string[]): string {
-  return execFileSync("git", [...args], {
+  return execFileSync(GIT_EXECUTABLE, [...args], {
     cwd,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
-    windowsHide: true
+    windowsHide: true,
+    env: { ...process.env, PATH: SAFE_SYSTEM_PATH }
   }).trim();
 }
 
@@ -98,11 +126,16 @@ export class WorktreeService {
         );
       }
       fs.mkdirSync(path.dirname(this.baseRepoDir), { recursive: true });
-      execFileSync("git", ["clone", "--branch", this.baseBranch, remoteCloneUrl, this.baseRepoDir], {
-        encoding: "utf8",
-        stdio: ["ignore", "pipe", "pipe"],
-        windowsHide: true
-      });
+      execFileSync(
+        GIT_EXECUTABLE,
+        ["clone", "--branch", this.baseBranch, remoteCloneUrl, this.baseRepoDir],
+        {
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+          windowsHide: true,
+          env: { ...process.env, PATH: SAFE_SYSTEM_PATH }
+        }
+      );
     } else if (remoteCloneUrl) {
       try {
         runGit(this.baseRepoDir, ["fetch", "origin", this.baseBranch]);
@@ -116,14 +149,23 @@ export class WorktreeService {
     const baseNodeModules = path.join(this.baseRepoDir, "node_modules");
     const pkgJson = path.join(this.baseRepoDir, "package.json");
     if (fs.existsSync(pkgJson) && !fs.existsSync(baseNodeModules)) {
-      const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
       const lockExists = fs.existsSync(path.join(this.baseRepoDir, "package-lock.json"));
-      execFileSync(npmCmd, [lockExists ? "ci" : "install"], {
-        cwd: this.baseRepoDir,
-        stdio: ["ignore", "pipe", "pipe"],
-        windowsHide: true,
-        shell: process.platform === "win32"
-      });
+      const subCmd = lockExists ? "ci" : "install";
+      if (process.platform === "win32") {
+        const comspec = process.env.ComSpec || "C:\\Windows\\System32\\cmd.exe";
+        execFileSync(comspec, ["/d", "/s", "/c", "npm", subCmd], {
+          cwd: this.baseRepoDir,
+          stdio: ["ignore", "pipe", "pipe"],
+          windowsHide: true,
+          env: { ...process.env, PATH: SAFE_SYSTEM_PATH }
+        });
+      } else {
+        execFileSync("/usr/bin/env", ["npm", subCmd], {
+          cwd: this.baseRepoDir,
+          stdio: ["ignore", "pipe", "pipe"],
+          env: { ...process.env, PATH: SAFE_SYSTEM_PATH }
+        });
+      }
     }
 
     this.pruneStaleWorktrees();

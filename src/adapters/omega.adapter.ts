@@ -120,13 +120,41 @@ export function createNightOpsOmegaCrew(options: {
 
 export function buildPatrolCycleOmegaWorkflow(options: {
   crew: NightOpsOmegaCrew;
+  discoverCycleStep?: () => Promise<JsonObject>;
   executeCycleStep: () => Promise<JsonObject>;
 }): OmegaWorkflow {
+  const permissiveInput = jsonObjectSchema({}, { additionalProperties: true });
+
+  const steps = [inputStep("cycle_input")];
+
+  if (options.discoverCycleStep) {
+    const discoverStepFn = options.discoverCycleStep;
+    const discoverTool = tool({
+      name: "discover_and_plan_cycle_tasks",
+      description:
+        "Sync open NightOps PR locks, resolve pending SonarQube PR gates, and prioritize file-grouped SonarQube issues for remediation.",
+      inputSchema: permissiveInput,
+      annotations: {
+        title: "Discover and Plan Cycle Tasks",
+        readOnly: false,
+        destructive: false,
+        idempotent: true,
+        risk: "low",
+        approval: { mode: "never", reason: "Read and sync patrol backlog" }
+      },
+      execute: async () => discoverStepFn()
+    });
+    steps.push(
+      toolStep("discover_and_plan", discoverTool, { arguments: {} }),
+      agentStep("triage_brief", options.crew.agents.techDebtInspector)
+    );
+  }
+
   const runCycleTool = tool({
     name: "execute_patrol_cycle_tasks",
     description:
-      "Sync open PRs, triage open SonarQube issues, invoke headless Tirion in isolated git worktrees, verify tests/build/SonarQube gate, and open verified PRs.",
-    inputSchema: jsonObjectSchema({}, { additionalProperties: true }),
+      "Invoke supervised headless Tirion in isolated git worktrees, verify anti-cheat diff guardrails, tests, build, and SonarQube PR Quality Gate, and open verified PRs.",
+    inputSchema: permissiveInput,
     annotations: {
       title: "Execute Patrol Cycle Tasks",
       readOnly: false,
@@ -138,15 +166,16 @@ export function buildPatrolCycleOmegaWorkflow(options: {
     execute: async () => options.executeCycleStep()
   });
 
+  steps.push(
+    toolStep("remediate_and_verify", runCycleTool, { arguments: {} }),
+    agentStep("guardian_audit", options.crew.agents.qualityGuardian),
+    outputStep("cycle_output")
+  );
+
   return defineWorkflow({
     id: "nightops-patrol-cycle",
     name: "NightOps Patrol Cycle Workflow",
     protocol: "handoff-review",
-    steps: [
-      inputStep("cycle_input"),
-      toolStep("remediate_and_verify", runCycleTool, { arguments: {} }),
-      agentStep("guardian_audit", options.crew.agents.qualityGuardian),
-      outputStep("cycle_output")
-    ]
+    steps
   });
 }

@@ -121,12 +121,22 @@ describe("WorktreeService andOmega-supervised TirionService", () => {
     const parsed = parseTirionResultJson(
       JSON.stringify({
         session_id: "sess_abc123",
-        final_text: "Replaced NaN comparison with Number.isNaN and added unit tests.",
-        usage: { input_tokens: 1400, output_tokens: 320, cost_usd: 0.0012 }
+        final_text:
+          "Replaced NaN comparison with Number.isNaN and added unit tests.Tirion runtime access rules revision 1, not written by the user: boilerplate",
+        usage: {
+          session: {
+            input_tokens: 11968,
+            output_tokens: 49,
+            estimated_usd_micros: 3712
+          }
+        }
       })
     );
     expect(parsed.sessionId).toBe("sess_abc123");
-    expect(parsed.tokenUsage.inputTokens).toBe(1400);
+    expect(parsed.summary).toBe("Replaced NaN comparison with Number.isNaN and added unit tests.");
+    expect(parsed.tokenUsage.inputTokens).toBe(11968);
+    expect(parsed.tokenUsage.outputTokens).toBe(49);
+    expect(parsed.tokenUsage.costUsd).toBeCloseTo(0.003712, 6);
 
     // Run real Omega SubagentSupervisor against node -e mock Tirion script
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "nightops-tirion-sup-"));

@@ -15,6 +15,7 @@ import { GitHubService, type OctokitLike } from "../src/services/github.service.
 import { SonarService } from "../src/services/sonar.service.js";
 import { WorktreeService } from "../src/services/worktree.service.js";
 import {
+  isFatalAuthenticationError,
   isRateLimitOrTransientError,
   runNightShift
 } from "../src/workflows/shift-scheduler.js";
@@ -32,6 +33,8 @@ describe("Shift scheduler fault isolation, async SonarQube gate follow-up, and r
     expect(isRateLimitOrTransientError(new Error("HTTP 429 Too Many Requests"))).toBe(true);
     expect(isRateLimitOrTransientError(new Error("ETIMEDOUT upstream"))).toBe(true);
     expect(isRateLimitOrTransientError(new Error("SyntaxError: invalid token"))).toBe(false);
+    expect(isFatalAuthenticationError(Object.assign(new Error("Bad credentials"), { status: 401 }))).toBe(true);
+    expect(isFatalAuthenticationError(new Error("Normal transient glitch"))).toBe(false);
 
     const providerResolved = resolveOmegaProvider("google:gemini-3.5-flash-lite", "AIzaFakeKey1234567890");
     expect(providerResolved.modelId).toBe("google:gemini-3.5-flash-lite");

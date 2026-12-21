@@ -20,13 +20,19 @@ export function defaultNpmScriptRunner(
   cwd: string,
   scriptName: "test" | "build"
 ): CommandCheckResult {
-  const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
-  const res = spawnSync(npmCmd, ["run", scriptName], {
+  const isWin = process.platform === "win32";
+  const executable = isWin
+    ? process.env.ComSpec || "C:\\Windows\\System32\\cmd.exe"
+    : "/usr/bin/env";
+  const args = isWin
+    ? ["/d", "/s", "/c", "npm", "run", scriptName]
+    : ["npm", "run", scriptName];
+
+  const res = spawnSync(executable, args, {
     cwd,
     encoding: "utf8",
     timeout: 180_000,
-    windowsHide: true,
-    shell: process.platform === "win32"
+    windowsHide: true
   });
 
   const combined = `${res.stdout ?? ""}\n${res.stderr ?? ""}`.trim();
