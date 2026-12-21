@@ -180,8 +180,14 @@ describe("End-to-End Pull-the-Plug Crash Recovery & Two-Layer Omega Workflow", (
     });
 
     const tirionCallsByFile: Record<string, number> = {};
+    let simulateCrashOnNextTaxRun = false;
     const mockTirion: TirionRunnerPort = {
       executeTask: async (req) => {
+        if (simulateCrashOnNextTaxRun && req.task.filePath === "src/modules/02-tax.ts") {
+          simulateCrashOnNextTaxRun = false;
+          req.onPidAssigned?.(99999999);
+          throw new Error("SIMULATED_SIGKILL_MID_TIRION");
+        }
         tirionCallsByFile[req.task.filePath] = (tirionCallsByFile[req.task.filePath] ?? 0) + 1;
         const targetAbs = path.join(req.worktreePath, req.task.filePath);
 
@@ -262,38 +268,29 @@ describe("End-to-End Pull-the-Plug Crash Recovery & Two-Layer Omega Workflow", (
     expect(openedPrs).toHaveLength(1);
     expect(tirionCallsByFile["src/modules/01-pricing.ts"]).toBe(1);
 
-    // === PHASE 2: Simulate SIGKILL ("Pull-the-Plug") mid-flight on Task 2 (02-tax.ts) ===
-    const dirtyWt = deps1.worktree.prepareWorktree("task-02-tax-crashed", "nightops/task-02-tax-crashed");
+    // === PHASE 2: Run Cycle 2 into Superstep 3 (checkpointing Supersteps 1 & 2 on disk) and crash mid-Tirion on Task 2 (02-tax.ts) ===
+    simulateCrashOnNextTaxRun = true;
+    const depsCrash = makeDeps();
+    await runNightShift(depsCrash, { once: true });
+    // Leave dirty worktree + TIRION_RUNNING state matching abrupt OS SIGKILL where finally blocks never ran
+    const crashedTask = Object.values(depsCrash.ledger.getSnapshot().tasks).find(
+      (t) => t.filePath === "src/modules/02-tax.ts"
+    );
+    expect(crashedTask).toBeDefined();
+    const crashedTaskId = crashedTask!.taskId;
+    const dirtyWt = depsCrash.worktree.prepareWorktree(crashedTaskId, crashedTask!.branchName);
     fs.writeFileSync(
       path.join(dirtyWt.worktreePath, "src", "modules", "02-tax.ts"),
       "// half-written corrupted crash edit\n",
       "utf8"
     );
-    deps1.ledger.ensureTask({
-      taskId: "task-02-tax-crashed",
-      filePath: "src/modules/02-tax.ts",
-      branchName: "nightops/task-02-tax-crashed",
-      priorityScore: 125,
-      createdAt: new Date().toISOString(),
-      issues: [
-        {
-          key: "ISS-02",
-          rule: "typescript:S2688",
-          severity: "CRITICAL",
-          type: "BUG",
-          component: "acme_target:src/modules/02-tax.ts",
-          filePath: "src/modules/02-tax.ts",
-          message: "Fix NaN check in tax"
-        }
-      ]
-    });
-    deps1.ledger.updateTask("task-02-tax-crashed", {
+    depsCrash.ledger.updateTask(crashedTaskId, {
       status: "TIRION_RUNNING",
       worktreePath: dirtyWt.worktreePath,
-      activeChildPid: 99999999 // Non-existent dead PID
+      activeChildPid: 99999999
     });
 
-    // === PHASE 3: Restart NightOps in a fresh runtime instance & run 2 cycles (recovers 02-tax.ts + rejects cheating 03-cheat.ts) ===
+    // === PHASE 3: Restart NightOps in a fresh runtime instance & run 2 cycles (resumes Cycle 2 checkpoint -> recovers 02-tax.ts + rejects cheating 03-cheat.ts) ===
     const deps2 = makeDeps();
     const resumedResult = await runNightShift(deps2, {
       maxCycles: 2,
@@ -306,7 +303,7 @@ describe("End-to-End Pull-the-Plug Crash Recovery & Two-Layer Omega Workflow", (
     // CRITICAL ASSERTIONS FOR PULL-THE-PLUG JUDGE TEST:
     // 1. Task 1 (01-pricing.ts) was NEVER re-executed and NEVER duplicated!
     expect(tirionCallsByFile["src/modules/01-pricing.ts"]).toBe(1);
-    // 2. Interrupted Task 2 (02-tax.ts) resumed cleanly and opened PR #2!
+    // 2. Interrupted Task 2 (02-tax.ts) resumed cleanly from persisted Omega Cycle 2 checkpoint and opened PR #2!
     expect(tirionCallsByFile["src/modules/02-tax.ts"]).toBe(1);
     expect(openedPrs).toHaveLength(2);
     // 3. Cheating Task 3 (03-cheat.ts with // NOSONAR) was blocked by Diff Guardrail and NOT pushed as a PR!
@@ -314,7 +311,7 @@ describe("End-to-End Pull-the-Plug Crash Recovery & Two-Layer Omega Workflow", (
 
     const finalLedger = deps2.ledger.getSnapshot();
     expect(finalLedger.recoveryEvents).toHaveLength(1);
-    expect(finalLedger.recoveryEvents[0]?.resumedTaskId).toBe("task-02-tax-crashed");
+    expect(finalLedger.recoveryEvents[0]?.resumedTaskId).toBe(crashedTaskId);
     expect(finalLedger.recoveryEvents[0]?.skippedCompletedCount).toBe(1);
 
     const tasks = Object.values(finalLedger.tasks);

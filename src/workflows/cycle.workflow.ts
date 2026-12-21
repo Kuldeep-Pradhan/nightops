@@ -520,27 +520,36 @@ export async function runSinglePatrolCycle(
   let plannedTasksForCycle: FileMaintenanceTask[] = [];
   let discoveredCount = 0;
   let waitingResolvedCount = 0;
+  let didHydrateCyclePlan = false;
+
+  const hydrateCyclePlanIfNeeded = async (): Promise<void> => {
+    if (didHydrateCyclePlan) {
+      return;
+    }
+    deps.worktree.ensureBaseRepository(remoteCloneUrl);
+    const openPrs = await deps.github.syncOpenNightOpsPullRequests();
+    waitingResolvedCount = await refreshWaitingSonarTasks(deps, cycleNumber);
+
+    const { lockedFiles, excludedIssueKeys } = collectExcludedFilesAndIssues(
+      openPrs,
+      deps.ledger
+    );
+    const openIssues = await deps.sonar.fetchOpenIssues(deps.config.targetBaseBranch);
+    discoveredCount = openIssues.length;
+    plannedTasksForCycle = selectCycleTasks(
+      deps,
+      openIssues,
+      lockedFiles,
+      excludedIssueKeys
+    );
+    didHydrateCyclePlan = true;
+  };
 
   const workflow = buildPatrolCycleOmegaWorkflow({
     crew: deps.crew,
     discoverCycleStep: async (): Promise<JsonObject> => {
       try {
-        deps.worktree.ensureBaseRepository(remoteCloneUrl);
-        const openPrs = await deps.github.syncOpenNightOpsPullRequests();
-        waitingResolvedCount = await refreshWaitingSonarTasks(deps, cycleNumber);
-
-        const { lockedFiles, excludedIssueKeys } = collectExcludedFilesAndIssues(
-          openPrs,
-          deps.ledger
-        );
-        const openIssues = await deps.sonar.fetchOpenIssues(deps.config.targetBaseBranch);
-        discoveredCount = openIssues.length;
-        plannedTasksForCycle = selectCycleTasks(
-          deps,
-          openIssues,
-          lockedFiles,
-          excludedIssueKeys
-        );
+        await hydrateCyclePlanIfNeeded();
 
         return {
           cycleNumber,
@@ -558,6 +567,9 @@ export async function runSinglePatrolCycle(
     },
     executeCycleStep: async (): Promise<JsonObject> => {
       try {
+        // Re-hydrate planned tasks if resuming in a fresh OS process after Superstep 1/2 checkpoint
+        await hydrateCyclePlanIfNeeded();
+
         let prsVerifiedOrOpened = 0;
         let tasksRejectedOrFailed = 0;
 
