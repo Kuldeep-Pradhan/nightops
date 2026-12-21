@@ -15,7 +15,7 @@ export interface WorktreeDiffSnapshot {
   readonly diffText: string;
 }
 
-function resolveFixedBinary(candidates: readonly string[], fallback: string): string {
+export function resolveFixedBinary(candidates: readonly string[], fallback: string): string {
   for (const candidate of candidates) {
     if (fs.existsSync(candidate)) {
       return candidate;
@@ -24,22 +24,44 @@ function resolveFixedBinary(candidates: readonly string[], fallback: string): st
   return fallback;
 }
 
-const GIT_EXECUTABLE =
-  process.platform === "win32"
-    ? resolveFixedBinary(
-        [
-          "C:\\Program Files\\Git\\cmd\\git.exe",
-          "C:\\Program Files\\Git\\bin\\git.exe"
-        ],
-        "git.exe"
-      )
-    : resolveFixedBinary(["/usr/bin/git", "/usr/local/bin/git", "/opt/homebrew/bin/git"], "git");
-
-const TASKKILL_EXECUTABLE = "C:\\Windows\\System32\\taskkill.exe";
-const SAFE_SYSTEM_PATH =
+export const SAFE_SYSTEM_PATH =
   process.platform === "win32"
     ? "C:\\Windows\\System32;C:\\Windows;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs"
     : "/usr/local/bin:/usr/bin:/bin";
+
+export function buildNpmExecSpec(
+  npmArgs: readonly string[],
+  platform: NodeJS.Platform = process.platform,
+  comspec = process.env.ComSpec
+): { executable: string; args: string[] } {
+  if (platform === "win32") {
+    return {
+      executable: comspec || "C:\\Windows\\System32\\cmd.exe",
+      args: ["/d", "/s", "/c", "npm", ...npmArgs]
+    };
+  }
+  return {
+    executable: "/usr/bin/env",
+    args: ["npm", ...npmArgs]
+  };
+}
+
+const GIT_EXECUTABLE = resolveFixedBinary(
+  [
+    "C:\\Program Files\\Git\\cmd\\git.exe",
+    "C:\\Program Files\\Git\\bin\\git.exe",
+    "/usr/bin/git",
+    "/usr/local/bin/git",
+    "/opt/homebrew/bin/git"
+  ],
+  process.platform === "win32" ? "git.exe" : "git"
+);
+
+const TASKKILL_EXECUTABLE = "C:\\Windows\\System32\\taskkill.exe";
+
+function sleepSyncMs(ms: number): void {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
 
 export function isProcessAlive(pid: number): boolean {
   if (!Number.isInteger(pid) || pid <= 0) {
@@ -70,6 +92,9 @@ export function killProcessTree(pid: number): boolean {
       } catch {
         process.kill(pid, "SIGKILL");
       }
+    }
+    for (let i = 0; i < 15 && isProcessAlive(pid); i += 1) {
+      sleepSyncMs(100);
     }
     return true;
   } catch {
@@ -150,22 +175,13 @@ export class WorktreeService {
     const pkgJson = path.join(this.baseRepoDir, "package.json");
     if (fs.existsSync(pkgJson) && !fs.existsSync(baseNodeModules)) {
       const lockExists = fs.existsSync(path.join(this.baseRepoDir, "package-lock.json"));
-      const subCmd = lockExists ? "ci" : "install";
-      if (process.platform === "win32") {
-        const comspec = process.env.ComSpec || "C:\\Windows\\System32\\cmd.exe";
-        execFileSync(comspec, ["/d", "/s", "/c", "npm", subCmd], {
-          cwd: this.baseRepoDir,
-          stdio: ["ignore", "pipe", "pipe"],
-          windowsHide: true,
-          env: { ...process.env, PATH: SAFE_SYSTEM_PATH }
-        });
-      } else {
-        execFileSync("/usr/bin/env", ["npm", subCmd], {
-          cwd: this.baseRepoDir,
-          stdio: ["ignore", "pipe", "pipe"],
-          env: { ...process.env, PATH: SAFE_SYSTEM_PATH }
-        });
-      }
+      const spec = buildNpmExecSpec([lockExists ? "ci" : "install"]);
+      execFileSync(spec.executable, spec.args, {
+        cwd: this.baseRepoDir,
+        stdio: ["ignore", "pipe", "pipe"],
+        windowsHide: true,
+        env: { ...process.env, PATH: SAFE_SYSTEM_PATH }
+      });
     }
 
     this.pruneStaleWorktrees();
@@ -194,10 +210,13 @@ export class WorktreeService {
 
   prepareWorktree(taskId: string, branchName: string): PreparedWorktree {
     const safeDirName = taskId.replace(/[^a-zA-Z0-9_-]/g, "_");
-    const worktreePath = path.join(this.worktreesRootDir, safeDirName);
+    let worktreePath = path.join(this.worktreesRootDir, safeDirName);
 
     if (fs.existsSync(worktreePath)) {
       this.cleanupWorktree(worktreePath);
+    }
+    if (fs.existsSync(worktreePath)) {
+      worktreePath = path.join(this.worktreesRootDir, `${safeDirName}-${Date.now()}`);
     }
 
     const startPoint = this.resolveStartPoint();
@@ -206,6 +225,7 @@ export class WorktreeService {
     runGit(this.baseRepoDir, [
       "worktree",
       "add",
+      "--force",
       "-B",
       branchName,
       worktreePath,
@@ -326,7 +346,16 @@ export class WorktreeService {
       }
     }
     if (fs.existsSync(resolved)) {
-      fs.rmSync(resolved, { recursive: true, force: true });
+      try {
+        fs.rmSync(resolved, {
+          recursive: true,
+          force: true,
+          maxRetries: 10,
+          retryDelay: 150
+        });
+      } catch {
+        // Stubborn Windows file handle lock; prepareWorktree falls back to a fresh path
+      }
     }
     this.pruneStaleWorktrees();
   }

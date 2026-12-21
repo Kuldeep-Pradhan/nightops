@@ -1,5 +1,8 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { VerifierService } from "../src/agents/verifier.agent.js";
+import { defaultNpmScriptRunner, VerifierService } from "../src/agents/verifier.agent.js";
 import { evaluateWorktreeDiff } from "../src/services/diff-guard.service.js";
 
 describe("Diff Anti-Cheat Guardrail and VerifierService", () => {
@@ -102,5 +105,25 @@ describe("Diff Anti-Cheat Guardrail and VerifierService", () => {
     });
     const passed = await passingVerifier.verifyWorktree("/tmp/wt", cleanSnap);
     expect(passed.ok).toBe(true);
+
+    const tmpPkgDir = fs.mkdtempSync(path.join(os.tmpdir(), "nightops-npm-runner-"));
+    try {
+      fs.writeFileSync(
+        path.join(tmpPkgDir, "package.json"),
+        JSON.stringify({
+          name: "tmp-runner-check",
+          version: "1.0.0",
+          scripts: {
+            test: 'node -e "console.log(\'runner-ok\')"'
+          }
+        }),
+        "utf8"
+      );
+      const realRun = defaultNpmScriptRunner(tmpPkgDir, "test");
+      expect(realRun.ok).toBe(true);
+      expect(realRun.output).toContain("runner-ok");
+    } finally {
+      fs.rmSync(tmpPkgDir, { recursive: true, force: true });
+    }
   });
 });

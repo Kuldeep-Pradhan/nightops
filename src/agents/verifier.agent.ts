@@ -3,7 +3,11 @@ import {
   type DiffGuardVerdict,
   evaluateWorktreeDiff
 } from "../services/diff-guard.service.js";
-import type { WorktreeDiffSnapshot } from "../services/worktree.service.js";
+import {
+  buildNpmExecSpec,
+  SAFE_SYSTEM_PATH,
+  type WorktreeDiffSnapshot
+} from "../services/worktree.service.js";
 
 export interface CommandCheckResult {
   readonly ok: boolean;
@@ -20,27 +24,22 @@ export function defaultNpmScriptRunner(
   cwd: string,
   scriptName: "test" | "build"
 ): CommandCheckResult {
-  const isWin = process.platform === "win32";
-  const executable = isWin
-    ? process.env.ComSpec || "C:\\Windows\\System32\\cmd.exe"
-    : "/usr/bin/env";
-  const args = isWin
-    ? ["/d", "/s", "/c", "npm", "run", scriptName]
-    : ["npm", "run", scriptName];
-
-  const res = spawnSync(executable, args, {
+  const spec = buildNpmExecSpec(["run", scriptName]);
+  const res = spawnSync(spec.executable, spec.args, {
     cwd,
     encoding: "utf8",
     timeout: 180_000,
-    windowsHide: true
+    windowsHide: true,
+    env: { ...process.env, PATH: SAFE_SYSTEM_PATH }
   });
 
   const combined = `${res.stdout ?? ""}\n${res.stderr ?? ""}`.trim();
-  const exitCode = res.status ?? (res.error ? 1 : 0);
+  const exitCode = res.status ?? 1;
+  const errorMessage = res.error?.message;
   return {
-    ok: exitCode === 0 && !res.error,
+    ok: exitCode === 0 && !errorMessage,
     exitCode,
-    output: res.error ? `${combined}\n${res.error.message}`.trim() : combined
+    output: errorMessage ? `${combined}\n${errorMessage}`.trim() : combined
   };
 }
 

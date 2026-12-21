@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -8,7 +8,13 @@ import {
   parseTirionResultJson,
   TirionService
 } from "../src/services/tirion.service.js";
-import { isProcessAlive, WorktreeService } from "../src/services/worktree.service.js";
+import {
+  buildNpmExecSpec,
+  isProcessAlive,
+  killProcessTree,
+  resolveFixedBinary,
+  WorktreeService
+} from "../src/services/worktree.service.js";
 
 describe("WorktreeService andOmega-supervised TirionService", () => {
   const tempDirs: string[] = [];
@@ -86,6 +92,34 @@ describe("WorktreeService andOmega-supervised TirionService", () => {
     ).toBe(true);
     expect(isProcessAlive(process.pid)).toBe(true);
     expect(isProcessAlive(-5)).toBe(false);
+    expect(killProcessTree(-5)).toBe(false);
+
+    const sleeper = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], {
+      stdio: "ignore",
+      detached: process.platform !== "win32",
+      windowsHide: true
+    });
+    expect(sleeper.pid).toBeDefined();
+    if (sleeper.pid) {
+      expect(isProcessAlive(sleeper.pid)).toBe(true);
+      expect(killProcessTree(sleeper.pid)).toBe(true);
+      expect(isProcessAlive(sleeper.pid)).toBe(false);
+    }
+
+    expect(buildNpmExecSpec(["run", "test"], "win32", "C:\\Windows\\System32\\cmd.exe")).toEqual({
+      executable: "C:\\Windows\\System32\\cmd.exe",
+      args: ["/d", "/s", "/c", "npm", "run", "test"]
+    });
+    expect(buildNpmExecSpec(["ci"], "win32", "")).toEqual({
+      executable: "C:\\Windows\\System32\\cmd.exe",
+      args: ["/d", "/s", "/c", "npm", "ci"]
+    });
+    expect(buildNpmExecSpec(["run", "build"], "linux")).toEqual({
+      executable: "/usr/bin/env",
+      args: ["npm", "run", "build"]
+    });
+    expect(resolveFixedBinary(["/definitely/missing/bin"], "fallback-git")).toBe("fallback-git");
+    expect(resolveFixedBinary([process.execPath], "fallback-node")).toBe(process.execPath);
   });
 
   it("formats headless Tirion prompts, parses result-json, and executes via Omega SubagentSupervisor", async () => {
@@ -137,6 +171,21 @@ describe("WorktreeService andOmega-supervised TirionService", () => {
     expect(parsed.tokenUsage.inputTokens).toBe(11968);
     expect(parsed.tokenUsage.outputTokens).toBe(49);
     expect(parsed.tokenUsage.costUsd).toBeCloseTo(0.003712, 6);
+
+    const flatParsed = parseTirionResultJson(
+      JSON.stringify({
+        sessionId: "sess_flat",
+        summary: "Fallback summary field",
+        usage: { prompt_tokens: 200, completion_tokens: 40, cost_usd: 0.002 }
+      })
+    );
+    expect(flatParsed.sessionId).toBe("sess_flat");
+    expect(flatParsed.tokenUsage.inputTokens).toBe(200);
+    expect(flatParsed.tokenUsage.outputTokens).toBe(40);
+    expect(flatParsed.tokenUsage.costUsd).toBe(0.002);
+
+    expect(parseTirionResultJson("", "Empty fallback").summary).toBe("Empty fallback");
+    expect(parseTirionResultJson("not-json-payload").summary).toBe("not-json-payload");
 
     // Run real Omega SubagentSupervisor against node -e mock Tirion script
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "nightops-tirion-sup-"));

@@ -61,7 +61,7 @@ export function buildTirionPrompt(request: TirionRunRequest): string {
     `1. Inspect ${request.task.filePath} and existing tests under tests/.`,
     "2. Implement the smallest, safest, idiomatic TypeScript fix that resolves every listed SonarQube finding while preserving intended domain behavior.",
     "3. Add or update focused unit tests in tests/ covering the fixed behavior and edge cases.",
-    "4. Run `npm test` and `npm run build` to verify everything passes.",
+    "4. Run `npm test` and `npm run build` as two separate shell commands (never chain commands with `&&` because Windows PowerShell 5.1 rejects `&&`).",
     "5. NEVER add `// NOSONAR`, `@ts-ignore`, `@ts-expect-error`, `eslint-disable`, `.skip(`, or `.only(`.",
     "6. NEVER modify `.github/`, `sonar-project.properties`, `package.json`, or `tsconfig.json`.",
     "7. Do NOT run `git commit` or `git push`.",
@@ -77,6 +77,35 @@ function cleanTirionSummaryText(text: string): string {
     .trim();
 }
 
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" ? (value as Record<string, unknown>) : {};
+}
+
+function pickFirstString(record: Record<string, unknown>, keys: readonly string[]): string | undefined {
+  for (const key of keys) {
+    const val = record[key];
+    if (typeof val === "string" && val.trim().length > 0) {
+      return val.trim();
+    }
+  }
+  return undefined;
+}
+
+function pickFirstPositiveNumber(
+  records: readonly Record<string, unknown>[],
+  keys: readonly string[]
+): number {
+  for (const rec of records) {
+    for (const key of keys) {
+      const num = Number(rec[key]);
+      if (Number.isFinite(num) && num > 0) {
+        return num;
+      }
+    }
+  }
+  return 0;
+}
+
 export function parseTirionResultJson(rawText: string, fallbackSummary = ""): {
   sessionId?: string;
   summary: string;
@@ -89,70 +118,36 @@ export function parseTirionResultJson(rawText: string, fallbackSummary = ""): {
   }
 
   try {
-    const parsed = JSON.parse(trimmed) as Record<string, unknown>;
-    const sessionId =
-      typeof parsed.session_id === "string"
-        ? parsed.session_id
-        : typeof parsed.sessionId === "string"
-          ? parsed.sessionId
-          : undefined;
-
+    const parsed = asRecord(JSON.parse(trimmed));
+    const sessionId = pickFirstString(parsed, ["session_id", "sessionId"]);
     const rawSummary =
-      typeof parsed.final_text === "string" && parsed.final_text.trim()
-        ? parsed.final_text.trim()
-        : typeof parsed.finalText === "string" && parsed.finalText.trim()
-          ? parsed.finalText.trim()
-          : typeof parsed.summary === "string" && parsed.summary.trim()
-            ? parsed.summary.trim()
-            : fallbackSummary || trimmed.slice(0, 600);
+      pickFirstString(parsed, ["final_text", "finalText", "summary"]) ??
+      (fallbackSummary || trimmed.slice(0, 600));
     const summary = cleanTirionSummaryText(rawSummary) || fallbackSummary || "Completed task.";
 
-    const rootUsage =
-      parsed.usage && typeof parsed.usage === "object"
-        ? (parsed.usage as Record<string, unknown>)
-        : {};
-    const nestedUsage =
-      rootUsage.session && typeof rootUsage.session === "object"
-        ? (rootUsage.session as Record<string, unknown>)
-        : rootUsage.turn && typeof rootUsage.turn === "object"
-          ? (rootUsage.turn as Record<string, unknown>)
-          : rootUsage;
+    const rootUsage = asRecord(parsed.usage);
+    const nestedUsage = asRecord(rootUsage.session ?? rootUsage.turn ?? rootUsage);
+    const sources = [nestedUsage, rootUsage];
 
-    const inputTokens = Number(
-      nestedUsage.input_tokens ??
-        nestedUsage.inputTokens ??
-        nestedUsage.prompt_tokens ??
-        rootUsage.input_tokens ??
-        0
+    const inputTokens = Math.floor(
+      pickFirstPositiveNumber(sources, ["input_tokens", "inputTokens", "prompt_tokens"])
     );
-    const outputTokens = Number(
-      nestedUsage.output_tokens ??
-        nestedUsage.outputTokens ??
-        nestedUsage.completion_tokens ??
-        rootUsage.output_tokens ??
-        0
+    const outputTokens = Math.floor(
+      pickFirstPositiveNumber(sources, ["output_tokens", "outputTokens", "completion_tokens"])
     );
-    const rawUsdMicros = Number(
-      nestedUsage.estimated_usd_micros ?? rootUsage.estimated_usd_micros ?? Number.NaN
-    );
-    const directCostUsd = Number(
-      nestedUsage.cost_usd ??
-        nestedUsage.costUsd ??
-        nestedUsage.total_cost_usd ??
-        rootUsage.cost_usd ??
-        0
-    );
-    const costUsd = Number.isFinite(rawUsdMicros) && rawUsdMicros >= 0
-      ? rawUsdMicros / 1_000_000
-      : directCostUsd;
+    const usdMicros = pickFirstPositiveNumber(sources, ["estimated_usd_micros"]);
+    const costUsd =
+      usdMicros > 0
+        ? usdMicros / 1_000_000
+        : pickFirstPositiveNumber(sources, ["cost_usd", "costUsd", "total_cost_usd"]);
 
     return {
       ...(sessionId ? { sessionId } : {}),
       summary,
       tokenUsage: {
-        inputTokens: Number.isFinite(inputTokens) && inputTokens > 0 ? Math.floor(inputTokens) : 0,
-        outputTokens: Number.isFinite(outputTokens) && outputTokens > 0 ? Math.floor(outputTokens) : 0,
-        costUsd: Number.isFinite(costUsd) && costUsd > 0 ? costUsd : 0
+        inputTokens,
+        outputTokens,
+        costUsd
       }
     };
   } catch {
