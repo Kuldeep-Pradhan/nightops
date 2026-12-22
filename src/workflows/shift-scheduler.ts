@@ -23,21 +23,26 @@ export interface ShiftRunResult {
 
 export function isRateLimitOrTransientError(error: unknown): boolean {
   const msg = error instanceof Error ? error.message : String(error);
-  return /\b(429|502|503|504|rate limit|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN)\b/i.test(
+  return /\b(429|502|503|504|rate limit|secondary rate limit|abuse detection|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|fetch failed)\b/i.test(
     msg
   );
 }
 
 export function isFatalAuthenticationError(error: unknown): boolean {
+  if (isRateLimitOrTransientError(error)) {
+    return false;
+  }
   const status =
     error !== null && typeof error === "object" && "status" in error
       ? Number((error as { status?: unknown }).status)
       : Number.NaN;
-  if (status === 401 || status === 403) {
+  if (status === 401) {
     return true;
   }
   const msg = error instanceof Error ? error.message : String(error);
-  return /\b(401|403|Bad credentials|Unauthorized|authentication failed)\b/i.test(msg);
+  return /\b(HTTP 401|status 401|Bad credentials|Unauthorized|API key not valid|authentication failed)\b/i.test(
+    msg
+  );
 }
 
 export async function runNightShift(
@@ -94,7 +99,7 @@ export async function runNightShift(
       );
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      if (isFatalAuthenticationError(err)) {
+      if (isFatalAuthenticationError(err) && summaries.length === 0) {
         deps.logger.error(
           "shift.auth_failure",
           `Fatal authentication error on cycle #${cycleNumber} (${message}). Refresh GITHUB_TOKEN / SONAR_TOKEN in .env before starting the shift.`,
@@ -102,7 +107,7 @@ export async function runNightShift(
         );
         throw err;
       }
-      if (isRateLimitOrTransientError(err)) {
+      if (isRateLimitOrTransientError(err) || isFatalAuthenticationError(err)) {
         consecutiveTransientErrors += 1;
         const backoffMs = Math.min(300_000, 30_000 * 2 ** (consecutiveTransientErrors - 1));
         deps.logger.warn(

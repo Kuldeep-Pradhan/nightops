@@ -409,11 +409,20 @@ async function processSingleMaintenanceTask(
 
   try {
     const loopOutcome = await runBoundedTirionLoop(deps, task, prepared, cycleNumber);
-    if (!loopOutcome.verifiedLocally) {
+    if (loopOutcome.verifiedLocally) {
+      await deps.crew.recordEpisodicLesson(
+        `Verified remediation for ${task.filePath} (${task.issues.map((i) => i.rule).join(", ")})`,
+        task.issues.map((i) => i.rule)
+      );
+    } else {
       const finalStatus = loopOutcome.rejectedByGuardrail
         ? "REJECTED_GUARDRAIL"
         : "FAILED_VERIFICATION";
       const reason = loopOutcome.lastFeedback ?? "Exhausted maximum remediation attempts.";
+      await deps.crew.recordEpisodicLesson(
+        `Rolled back ${task.filePath} (${finalStatus}): ${reason.slice(0, 240)}`,
+        [finalStatus]
+      );
       deps.ledger.updateTask(task.taskId, {
         status: finalStatus,
         failureReason: reason

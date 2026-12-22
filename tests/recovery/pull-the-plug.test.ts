@@ -332,9 +332,14 @@ describe("End-to-End Pull-the-Plug Crash Recovery & Two-Layer Omega Workflow", (
     ).toHaveLength(2);
     expect(tasks.filter((t) => t.status === "REJECTED_GUARDRAIL")).toHaveLength(1);
 
-    // 4. Verify Omega durable workflow store + Morning Report HTML & Markdown exist on disk!
+    // 4. Verify Omega durable workflow store + Omega episodic memory + Morning Report HTML & Markdown exist!
+    const storedLessons = await deps2.crew.memory.list("workspace");
+    expect(storedLessons.length).toBeGreaterThanOrEqual(2);
     expect(
       fs.existsSync(path.join(runsDir, runId, "omega-workflow-runs.json"))
+    ).toBe(true);
+    expect(
+      fs.existsSync(path.join(runsDir, runId, "night-shift.log"))
     ).toBe(true);
     const htmlReport = fs.readFileSync(path.join(reportsDir, "morning-report.html"), "utf8");
     expect(htmlReport).toContain("NightOps Morning Handover Brief");

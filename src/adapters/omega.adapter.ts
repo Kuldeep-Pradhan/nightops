@@ -1,4 +1,5 @@
 import path from "node:path";
+import { InMemoryMemoryStore } from "@future-agi/omega-memory";
 import {
   agent,
   agentStep,
@@ -26,6 +27,8 @@ export interface NightOpsOmegaCrew {
   readonly app: OmegaApp;
   readonly checkpointer: WorkflowCheckpointer;
   readonly store: FileWorkflowRunStore;
+  readonly memory: InMemoryMemoryStore;
+  readonly recordEpisodicLesson: (content: string, tags: readonly string[]) => Promise<void>;
   readonly modelId: string;
   readonly agents: {
     readonly techDebtInspector: OmegaAgent;
@@ -98,6 +101,21 @@ export function createNightOpsOmegaCrew(options: {
   );
   const store = new FileWorkflowRunStore(workflowStorePath);
   const checkpointer = createWorkflowCheckpointer({ store });
+  const memory = new InMemoryMemoryStore();
+
+  const recordEpisodicLesson = async (
+    content: string,
+    tags: readonly string[]
+  ): Promise<void> => {
+    await memory.put({
+      scope: "workspace",
+      workspaceId: options.runId,
+      kind: "episodic",
+      content,
+      importance: 0.85,
+      tags: ["nightops", ...tags]
+    });
+  };
 
   const app = createOmega({
     providers: [provider],
@@ -109,6 +127,8 @@ export function createNightOpsOmegaCrew(options: {
     app,
     checkpointer,
     store,
+    memory,
+    recordEpisodicLesson,
     modelId,
     agents: {
       techDebtInspector,

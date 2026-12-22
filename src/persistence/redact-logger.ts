@@ -6,8 +6,10 @@ const TOKEN_PATTERNS: readonly RegExp[] = [
   /\bgithub_pat_[A-Za-z0-9_]{20,}\b/g,
   /\bgho_[A-Za-z0-9_]{20,}\b/g,
   /\bAIza[0-9A-Za-z_-]{30,}\b/g,
+  /\bAQ\.[A-Za-z0-9_-]{20,}\b/g,
   /\bsqu_[a-f0-9]{24,}\b/gi,
   /\bsk-[A-Za-z0-9_-]{20,}\b/g,
+  /(https?:\/\/[^/\s:@]+:)[^@\s]+(@github\.com)/gi,
   /(Bearer\s+)[A-Za-z0-9._~+/=-]+/gi
 ];
 
@@ -31,11 +33,14 @@ export function redactText(raw: string, knownSecrets: readonly string[]): string
       result = result.split(secret).join("[REDACTED]");
     }
   }
-  for (const pattern of TOKEN_PATTERNS) {
-    result = result.replace(pattern, (_match, prefix?: string) =>
-      typeof prefix === "string" ? `${prefix}[REDACTED]` : "[REDACTED]"
-    );
-  }
+    for (const pattern of TOKEN_PATTERNS) {
+      result = result.replace(pattern, (_match, g1?: string, g2?: string) => {
+        if (typeof g1 === "string" && typeof g2 === "string" && g2.startsWith("@")) {
+          return `${g1}[REDACTED]${g2}`;
+        }
+        return typeof g1 === "string" ? `${g1}[REDACTED]` : "[REDACTED]";
+      });
+    }
   return result;
 }
 
@@ -69,6 +74,7 @@ export function redactUnknown(value: unknown, knownSecrets: readonly string[]): 
 
 export class RedactLogger {
   private readonly logFilePath: string;
+  private readonly plainLogFilePath: string;
   private readonly runId: string;
   private readonly knownSecrets: readonly string[];
   private readonly silentConsole: boolean;
@@ -85,10 +91,15 @@ export class RedactLogger {
     const runFolder = path.join(options.runsDir, options.runId);
     fs.mkdirSync(runFolder, { recursive: true });
     this.logFilePath = path.join(runFolder, "shift.jsonl");
+    this.plainLogFilePath = path.join(runFolder, "night-shift.log");
   }
 
   getFilePath(): string {
     return this.logFilePath;
+  }
+
+  getPlainLogFilePath(): string {
+    return this.plainLogFilePath;
   }
 
   log(entry: Omit<ShiftLogEntry, "timestamp" | "runId">): ShiftLogEntry {
@@ -105,11 +116,12 @@ export class RedactLogger {
         : {})
     };
 
+    const humanLine = `[${record.timestamp}] [${record.level.toUpperCase()}] [${record.event}] ${record.message}`;
     fs.appendFileSync(this.logFilePath, `${JSON.stringify(record)}\n`, "utf8");
+    fs.appendFileSync(this.plainLogFilePath, `${humanLine}\n`, "utf8");
 
     if (!this.silentConsole) {
-      const prefix = `[${record.timestamp}] [${record.level.toUpperCase()}] [${record.event}]`;
-      console.log(`${prefix} ${record.message}`);
+      console.log(humanLine);
     }
     return record;
   }

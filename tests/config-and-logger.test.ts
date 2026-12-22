@@ -57,10 +57,13 @@ describe("env configuration and secret-redacting logger", () => {
 
   it("redacts known secrets, token patterns, and sensitive object keys in JSONL logs", () => {
     const customSecret = "my-ultra-secret-webhook-998877";
-    const sample = `Auth Bearer ghp_abcdefghijklmnopqrstuvwxyz123456 and AIzaSyA1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6 and ${customSecret}`;
+    const sample = `Auth Bearer ghp_abcdefghijklmnopqrstuvwxyz123456 and AIzaSyA1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6 and AQ.AbCdEfGhIjKlMnOpQrStUvWxYz012345 and https://x-access-token:superSecretGitTok@github.com/acme/repo.git and ${customSecret}`;
     const cleaned = redactText(sample, [customSecret]);
     expect(cleaned).not.toContain("ghp_");
     expect(cleaned).not.toContain("AIzaSy");
+    expect(cleaned).not.toContain("AQ.AbCd");
+    expect(cleaned).not.toContain("superSecretGitTok");
+    expect(cleaned).toContain("https://x-access-token:[REDACTED]@github.com");
     expect(cleaned).not.toContain(customSecret);
     expect(cleaned).toContain("Bearer [REDACTED]");
 
@@ -101,5 +104,8 @@ describe("env configuration and secret-redacting logger", () => {
     const rawOnDisk = fs.readFileSync(logger.getFilePath(), "utf8");
     expect(rawOnDisk).not.toContain(customSecret);
     expect(rawOnDisk).not.toContain("squ_");
+    const plainOnDisk = fs.readFileSync(logger.getPlainLogFilePath(), "utf8");
+    expect(plainOnDisk).toContain("[INFO] [test.info]");
+    expect(plainOnDisk).not.toContain(customSecret);
   });
 });

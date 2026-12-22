@@ -31,10 +31,16 @@ describe("Shift scheduler fault isolation, async SonarQube gate follow-up, and r
 
   it("classifies rate-limit/network errors, backs off without crashing shift, and isolates unexpected faults", async () => {
     expect(isRateLimitOrTransientError(new Error("HTTP 429 Too Many Requests"))).toBe(true);
+    expect(isRateLimitOrTransientError(new Error("You have exceeded a secondary rate limit"))).toBe(true);
     expect(isRateLimitOrTransientError(new Error("ETIMEDOUT upstream"))).toBe(true);
     expect(isRateLimitOrTransientError(new Error("SyntaxError: invalid token"))).toBe(false);
     expect(isFatalAuthenticationError(Object.assign(new Error("Bad credentials"), { status: 401 }))).toBe(true);
-    expect(isFatalAuthenticationError(new Error("Normal transient glitch"))).toBe(false);
+    expect(
+      isFatalAuthenticationError(
+        Object.assign(new Error("You have exceeded a secondary rate limit"), { status: 403 })
+      )
+    ).toBe(false);
+    expect(isFatalAuthenticationError(new Error("Normal transient glitch at line 403"))).toBe(false);
 
     const providerResolved = resolveOmegaProvider("google:gemini-3.5-flash-lite", "AIzaFakeKey1234567890");
     expect(providerResolved.modelId).toBe("google:gemini-3.5-flash-lite");
