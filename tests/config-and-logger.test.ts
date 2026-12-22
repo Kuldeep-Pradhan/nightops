@@ -41,13 +41,16 @@ describe("env configuration and secret-redacting logger", () => {
       "--once",
       "--resume",
       "--shift-hours",
-      "6.5"
+      "6.5",
+      "--env-file",
+      ".env.billing"
     ]);
     expect(parsed).toEqual({
       runId: "shift-42",
       once: true,
       resume: true,
-      shiftHours: 6.5
+      shiftHours: 6.5,
+      envFile: ".env.billing"
     });
 
     const autoNamed = parseCliArgs([]);

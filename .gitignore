@@ -9,4 +9,6 @@ workspaces/
 .scannerwork/
 .tirion/
 .env
+.env.*
+!.env.example
 *.local.log

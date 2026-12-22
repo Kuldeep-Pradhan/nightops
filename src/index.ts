@@ -1,3 +1,4 @@
+import dotenv from "dotenv";
 import path from "node:path";
 import { createNightOpsOmegaCrew } from "./adapters/omega.adapter.js";
 import { VerifierService } from "./agents/verifier.agent.js";
@@ -19,6 +20,7 @@ export interface ParsedCliArgs {
   readonly once: boolean;
   readonly resume: boolean;
   readonly shiftHours?: number;
+  readonly envFile?: string;
 }
 
 export function parseCliArgs(argv: readonly string[]): ParsedCliArgs {
@@ -26,6 +28,7 @@ export function parseCliArgs(argv: readonly string[]): ParsedCliArgs {
   let once = false;
   let resume = false;
   let shiftHours: number | undefined;
+  let envFile: string | undefined;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -42,6 +45,9 @@ export function parseCliArgs(argv: readonly string[]): ParsedCliArgs {
         shiftHours = parsed;
       }
       i += 1;
+    } else if (arg === "--env-file" && argv[i + 1]) {
+      envFile = argv[i + 1]!.trim();
+      i += 1;
     }
   }
 
@@ -55,12 +61,16 @@ export function parseCliArgs(argv: readonly string[]): ParsedCliArgs {
     runId,
     once,
     resume,
-    ...(shiftHours !== undefined ? { shiftHours } : {})
+    ...(shiftHours !== undefined ? { shiftHours } : {}),
+    ...(envFile ? { envFile } : {})
   };
 }
 
 async function main(): Promise<void> {
   const cli = parseCliArgs(process.argv.slice(2));
+  if (cli.envFile) {
+    dotenv.config({ path: path.resolve(cli.envFile), override: true });
+  }
   const config = loadConfig();
 
   if (!config.targetGithubOwner || !config.targetSonarProjectKey) {

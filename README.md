@@ -100,6 +100,77 @@ npx tsx src/index.ts --run-id judge-test --resume --once
 
 ---
 
+## Connect NightOps to Your Own Project (Single or Multiple Repositories)
+
+NightOps separates the **maintenance engine** (this repo) from the **monitored codebase**, so you can point it at any Node.js/TypeScript GitHub repository — or maintain multiple repositories side by side — with **zero code changes**.
+
+### A. Connect to a Single Repository (Step-by-Step)
+
+1. **Connect your target repo to SonarQube Cloud:**
+   - Import your repository at [sonarcloud.io](https://sonarcloud.io) and note your **Organization Key** and **Project Key**.
+   - Under **Administration → Analysis Method**, turn **OFF** *Automatic Analysis* so GitHub Actions drives every scan cleanly.
+   - Generate a SonarQube User Token (`My Account → Security`) and save it as a repository secret `SONAR_TOKEN` (plus repo variables `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY`) in your target GitHub repo.
+2. **Add SonarQube CI to your target repo (`.github/workflows/ci.yml`):**
+   Ensure your target repo runs tests, builds, and runs `SonarSource/sonarqube-scan-action@v6` on `push` to `main` and `pull_request` events (see [`nightops-target-app/.github/workflows/ci.yml`](https://github.com/Kuldeep-Pradhan/nightops-target-app/blob/main/.github/workflows/ci.yml) for a copy-paste template).
+3. **Protect `main` on your target repo:**
+   In GitHub **Settings → Branches → Branch protection rules (`main`)**, enable **Require status checks to pass before merging** and select `SonarCloud Code Analysis` + your CI job. That guarantees NightOps PRs can never merge until SonarQube passes.
+4. **Create a scoped GitHub Personal Access Token:**
+   Create a Fine-Grained PAT (**GitHub → Settings → Developer settings → Fine-grained tokens**) scoped only to your target repository(ies) with **Contents: Read & write** and **Pull requests: Read & write**.
+5. **Configure `.env` in NightOps and run:**
+   ```bash
+   git clone https://github.com/Kuldeep-Pradhan/nightops.git
+   cd nightops
+   npm install
+   cp .env.example .env
+   ```
+   Set `GEMINI_API_KEY`, `GITHUB_TOKEN`, `SONAR_TOKEN`, `TARGET_GITHUB_OWNER`, `TARGET_GITHUB_REPO`, `TARGET_SONAR_ORGANIZATION`, and `TARGET_SONAR_PROJECT_KEY` in `.env`, then run a single-cycle smoke test or a full overnight shift:
+   ```bash
+   npx tsx src/index.ts --run-id my-app-test --once
+   npx tsx src/index.ts --run-id my-app-night --shift-hours 6.5
+   ```
+
+### B. Connect to Multiple Projects Simultaneously (Zero Engine Changes)
+
+Because every shift isolates its checkpoints, logs, local clone, worktrees, and reports via `--env-file` and `--run-id`, you can maintain **multiple repositories** from one NightOps installation:
+
+1. **Create one env file per target repository** (`.env.*` files are automatically gitignored so secrets are never committed):
+   - `.env.billing-service`:
+     ```env
+     TARGET_GITHUB_OWNER=your-org
+     TARGET_GITHUB_REPO=billing-service
+     TARGET_SONAR_ORGANIZATION=your-org
+     TARGET_SONAR_PROJECT_KEY=your-org_billing-service
+     TARGET_LOCAL_CLONE_DIR=./workspaces/billing-service-base
+     WORKTREES_DIR=./workspaces/billing-service-worktrees
+     REPORTS_DIR=./reports/billing-service
+     # Plus GEMINI_API_KEY, GITHUB_TOKEN (scoped to all target repos), and SONAR_TOKEN
+     ```
+   - `.env.checkout-api`:
+     ```env
+     TARGET_GITHUB_OWNER=your-org
+     TARGET_GITHUB_REPO=checkout-api
+     TARGET_SONAR_ORGANIZATION=your-org
+     TARGET_SONAR_PROJECT_KEY=your-org_checkout-api
+     TARGET_LOCAL_CLONE_DIR=./workspaces/checkout-api-base
+     WORKTREES_DIR=./workspaces/checkout-api-worktrees
+     REPORTS_DIR=./reports/checkout-api
+     # Plus GEMINI_API_KEY, GITHUB_TOKEN, and SONAR_TOKEN
+     ```
+2. **Launch independent shifts (parallel terminals, cron jobs, or CI runners):**
+   ```bash
+   # Terminal / Job 1 — Billing Service
+   npx tsx src/index.ts --env-file .env.billing-service --run-id billing-night --shift-hours 6.5
+
+   # Terminal / Job 2 — Checkout API
+   npx tsx src/index.ts --env-file .env.checkout-api --run-id checkout-night --shift-hours 6.5
+   ```
+3. **Inspect isolated reports in the morning:**
+   Each project gets its own crash-safe ledger (`runs/billing-night/`, `runs/checkout-night/`), its own `night-shift.log`, and its own `morning-report.html` — with zero branch collisions or shared state between repositories.
+
+> **Adapting beyond Node.js/TypeScript:** Out of the box, NightOps verifies target repos via `npm test` and `npm run build` in `src/agents/verifier.agent.ts`. Swapping those two commands (e.g., `pytest` / `mypy` for Python or `go test ./...` for Go) adapts NightOps to any language supported by SonarQube Cloud and Tirion.
+
+---
+
 ## AI Coding Tools Disclosure (Hackathon FAQ #10)
 
 - **Primary Builder & Runtime Coding Agent:** **Tirion** by Sonar (`v0.5.0.983`)
