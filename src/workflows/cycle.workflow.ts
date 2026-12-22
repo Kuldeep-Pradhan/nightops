@@ -596,6 +596,7 @@ export async function runSinglePatrolCycle(
           }
         }
 
+        waitingResolvedCount += await refreshWaitingSonarTasks(deps, cycleNumber);
         deps.ledger.incrementCompletedCycles();
         if (deps.onReportRefresh) {
           await deps.onReportRefresh();

@@ -169,7 +169,11 @@ export class LedgerStore {
 
   findTasksWaitingForSonar(): LedgerTaskRecord[] {
     return Object.values(this.state.tasks)
-      .filter((record) => record.status === "WAITING_FOR_SONAR" && record.prNumber !== undefined)
+      .filter(
+        (record) =>
+          (record.status === "WAITING_FOR_SONAR" || record.status === "PR_OPENED") &&
+          record.prNumber !== undefined
+      )
       .map((record) => structuredClone(record));
   }
 }
