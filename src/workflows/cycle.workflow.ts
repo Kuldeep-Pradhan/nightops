@@ -207,7 +207,12 @@ async function runBoundedTirionLoop(
       tokenUsage: cumulativeUsage
     });
 
-    if (!tirionOutcome.ok) {
+    const diffSnapshot = deps.worktree.captureDiff(
+      prepared.worktreePath,
+      prepared.baseCommitSha
+    );
+
+    if (!tirionOutcome.ok && (tirionOutcome.timedOut || diffSnapshot.changedFiles.length === 0)) {
       lastFeedback = `Tirion exited with code ${tirionOutcome.exitCode}: ${tirionOutcome.summary}`;
       deps.logger.warn(
         "tirion.attempt_failed",
@@ -217,10 +222,14 @@ async function runBoundedTirionLoop(
       continue;
     }
 
-    const diffSnapshot = deps.worktree.captureDiff(
-      prepared.worktreePath,
-      prepared.baseCommitSha
-    );
+    if (!tirionOutcome.ok) {
+      deps.logger.warn(
+        "tirion.nonzero_exit_with_diff",
+        `Tirion exited with code ${tirionOutcome.exitCode} after modifying ${diffSnapshot.changedFiles.length} file(s); handing diff to Quality Guardian verifier.`,
+        { cycle: cycleNumber, taskId: task.taskId, details: { exitCode: tirionOutcome.exitCode } }
+      );
+    }
+
     const verification = await deps.verifier.verifyWorktree(
       prepared.worktreePath,
       diffSnapshot

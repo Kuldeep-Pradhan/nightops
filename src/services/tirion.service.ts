@@ -61,7 +61,7 @@ export function buildTirionPrompt(request: TirionRunRequest): string {
     `1. Inspect ${request.task.filePath} and existing tests under tests/.`,
     "2. Implement the smallest, safest, idiomatic TypeScript fix that resolves every listed SonarQube finding while preserving intended domain behavior.",
     "3. Add or update focused unit tests in tests/ covering the fixed behavior and edge cases.",
-    "4. Run `npm test` and `npm run build` as two separate shell commands (never chain commands with `&&` because Windows PowerShell 5.1 rejects `&&`).",
+    "4. Verify TypeScript compilation using `node ./node_modules/typescript/bin/tsc --noEmit` ONLY. Do NOT run `npm`, `npx`, or `vitest` inside your restricted workspace sandbox — the external NightOps Quality Guardian verifier automatically runs `npm test` and `npm run build` immediately after you finish.",
     "5. NEVER add `// NOSONAR`, `@ts-ignore`, `@ts-expect-error`, `eslint-disable`, `.skip(`, or `.only(`.",
     "6. NEVER modify `.github/`, `sonar-project.properties`, `package.json`, or `tsconfig.json`.",
     "7. Do NOT run `git commit` or `git push`.",

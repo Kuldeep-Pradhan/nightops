@@ -78,7 +78,7 @@ describe("End-to-End Pull-the-Plug Crash Recovery & Two-Layer Omega Workflow", (
         RUNS_DIR: runsDir,
         REPORTS_DIR: reportsDir,
         MAX_TASKS_PER_CYCLE: "1",
-        MAX_TIRION_RETRIES: "0",
+        MAX_TIRION_RETRIES: "1",
         SONAR_GATE_POLL_TIMEOUT_MS: "2000",
         SONAR_GATE_POLL_INTERVAL_MS: "500"
       })
@@ -192,7 +192,17 @@ describe("End-to-End Pull-the-Plug Crash Recovery & Two-Layer Omega Workflow", (
         const targetAbs = path.join(req.worktreePath, req.task.filePath);
 
         if (req.task.filePath.includes("03-cheat.ts")) {
-          // Simulate an AI shortcut attempt that Diff Anti-Cheat Guardrail must reject!
+          if (req.attempt === 1) {
+            // Simulate Tirion exiting non-zero before producing any file changes on attempt 1
+            return {
+              ok: false,
+              exitCode: 1,
+              summary: "Transient sandbox exit without edits.",
+              tokenUsage: { inputTokens: 100, outputTokens: 20, costUsd: 0.0001 },
+              timedOut: false
+            };
+          }
+          // Simulate an AI shortcut attempt on attempt 2 that Diff Anti-Cheat Guardrail must reject!
           fs.writeFileSync(targetAbs, "export const risky = () => 1; // NOSONAR\n", "utf8");
         } else {
           fs.writeFileSync(
@@ -202,9 +212,11 @@ describe("End-to-End Pull-the-Plug Crash Recovery & Two-Layer Omega Workflow", (
           );
         }
 
+        // For 02-tax.ts, simulate Tirion exiting code 1 after already writing a valid patch so VerifierService rescues it!
+        const nonZeroWithValidDiff = req.task.filePath === "src/modules/02-tax.ts";
         return {
-          ok: true,
-          exitCode: 0,
+          ok: !nonZeroWithValidDiff,
+          exitCode: nonZeroWithValidDiff ? 1 : 0,
           sessionId: `sess_${req.task.taskId}`,
           summary: `Fixed ${req.task.filePath} safely.`,
           tokenUsage: { inputTokens: 800, outputTokens: 200, costUsd: 0.0008 },
@@ -306,8 +318,8 @@ describe("End-to-End Pull-the-Plug Crash Recovery & Two-Layer Omega Workflow", (
     // 2. Interrupted Task 2 (02-tax.ts) resumed cleanly from persisted Omega Cycle 2 checkpoint and opened PR #2!
     expect(tirionCallsByFile["src/modules/02-tax.ts"]).toBe(1);
     expect(openedPrs).toHaveLength(2);
-    // 3. Cheating Task 3 (03-cheat.ts with // NOSONAR) was blocked by Diff Guardrail and NOT pushed as a PR!
-    expect(tirionCallsByFile["src/modules/03-cheat.ts"]).toBe(1);
+    // 3. Cheating Task 3 (03-cheat.ts: attempt 1 empty exit 1, attempt 2 // NOSONAR) was blocked by Diff Guardrail and NOT pushed as a PR!
+    expect(tirionCallsByFile["src/modules/03-cheat.ts"]).toBe(2);
 
     const finalLedger = deps2.ledger.getSnapshot();
     expect(finalLedger.recoveryEvents).toHaveLength(1);
