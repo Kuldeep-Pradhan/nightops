@@ -1,0 +1,584 @@
+{
+  "runId": "nightshift-official-6h",
+  "targetRepo": "Kuldeep-Pradhan/nightops-target-app",
+  "startedAt": "2026-12-23T05:54:10.436Z",
+  "updatedAt": "2026-12-23T12:11:57.704Z",
+  "completedCycles": 22,
+  "recoveryEvents": [],
+  "tasks": {
+    "task-modules-28-promo-stacking-823ba351": {
+      "taskId": "task-modules-28-promo-stacking-823ba351",
+      "filePath": "src/modules/28-promo-stacking.ts",
+      "branchName": "nightops/task-modules-28-promo-stacking-823ba351",
+      "issueKeys": [
+        "AaKMmy_6zAHrD9iMgoBW",
+        "AaKMmy_6zAHrD9iMgoBX"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S2688: Use the isNaN function to compare with NaN.",
+        "[BUG/MAJOR] typescript:S2688: Use the isNaN function to compare with NaN."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 123897,
+        "outputTokens": 621,
+        "costUsd": 0.014024
+      },
+      "updatedAt": "2026-12-23T05:56:30.017Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-28-promo-stacking-823ba351",
+      "tirionSummary": "The SonarQube finding (S2688: comparing numbers directly with `NaN` always evaluates to false because `NaN !== NaN`) was resolved by using `Number.isNaN()` to check for `NaN` values. Focused unit tests covering `NaN` inputs, non-stackable promos, and stacking cap limits were added to `tests/baseline.test.ts`. TypeScript compilation checked out clean.",
+      "tirionSessionId": "sess_b242589785405a91",
+      "commitSha": "71a656c2ea9f2c9816256326402548427825ce81",
+      "prNumber": 16,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/16",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-03-batch-sorter-038cdd76": {
+      "taskId": "task-modules-03-batch-sorter-038cdd76",
+      "filePath": "src/modules/03-batch-sorter.ts",
+      "branchName": "nightops/task-modules-03-batch-sorter-038cdd76",
+      "issueKeys": [
+        "AaKJbsA7lCKMl7Apj8uF"
+      ],
+      "issueSummaries": [
+        "[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 85438,
+        "outputTokens": 729,
+        "costUsd": 0.011113
+      },
+      "updatedAt": "2026-12-23T06:11:01.023Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-03-batch-sorter-038cdd76",
+      "tirionSummary": "The SonarQube finding (typescript:S2871) was caused by using `Array.prototype.sort()` without a compare function, which sorts elements alphabetically rather than numerically. We fixed this by providing a numeric compare function `(a, b) => a - b` to `sort()`. Focused unit tests were added in `tests/03-batch-sorter.test.ts` covering ascending sorting, numerical order correctness (e.g. `10` before `100`), immutability of the input array, and edge cases like empty and single-element arrays.",
+      "tirionSessionId": "sess_91c1832100f80099",
+      "commitSha": "e53f70fce13aef0a754e758dd82fe5a670938f82",
+      "prNumber": 17,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/17",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-07-stock-priority-a68892e5": {
+      "taskId": "task-modules-07-stock-priority-a68892e5",
+      "filePath": "src/modules/07-stock-priority.ts",
+      "branchName": "nightops/task-modules-07-stock-priority-a68892e5",
+      "issueKeys": [
+        "AaKJbsColCKMl7Apj8uR"
+      ],
+      "issueSummaries": [
+        "[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 147805,
+        "outputTokens": 692,
+        "costUsd": 0.015908
+      },
+      "updatedAt": "2026-12-23T06:26:05.427Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-07-stock-priority-a68892e5",
+      "tirionSummary": "The SonarQube finding (S2871) in `src/modules/07-stock-priority.ts` was caused by using default lexicographical sorting (`.sort()`), which treats numbers as strings. We resolved this by supplying a numeric compare function (`(a, b) => a - b`) to `.sort()`, and added robust unit tests covering numbers, negative values, and empty arrays in `tests/stock-priority.test.ts`. Verified TypeScript compilation passes successfully.",
+      "tirionSessionId": "sess_a82dc994e94930a6",
+      "commitSha": "076675c8c327971bdbcbd3f0a6230951f0294f08",
+      "prNumber": 18,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/18",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-11-latency-percentile-a8b6982c": {
+      "taskId": "task-modules-11-latency-percentile-a8b6982c",
+      "filePath": "src/modules/11-latency-percentile.ts",
+      "branchName": "nightops/task-modules-11-latency-percentile-a8b6982c",
+      "issueKeys": [
+        "AaKJbsCklCKMl7Apj8uN"
+      ],
+      "issueSummaries": [
+        "[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 107173,
+        "outputTokens": 685,
+        "costUsd": 0.015859
+      },
+      "updatedAt": "2026-12-23T06:41:35.388Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-11-latency-percentile-a8b6982c",
+      "tirionSummary": "The root cause of the SonarQube S2871 finding was that `Array.prototype.sort()` was called without a compare function, causing elements to be sorted alphabetically rather than numerically (e.g., sorting `[10, 2, 30]` alphabetically resulted in `[10, 2, 30]`). \n\nThe fix updates `medianLatencyMs` in `src/modules/11-latency-percentile.ts` to provide a numeric comparator `(a, b) => a - b`. Additionally, comprehensive unit tests were added in `tests/latency-percentile.test.ts` covering empty arrays, odd and even element counts, and numeric vs. alphabetical sorting behavior.",
+      "tirionSessionId": "sess_d5d6d38f725d64de",
+      "commitSha": "c912ae7d91708f0c62cc72a0f446529a53a962c9",
+      "prNumber": 19,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/19",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-13-token-generator-01233abe": {
+      "taskId": "task-modules-13-token-generator-01233abe",
+      "filePath": "src/modules/13-token-generator.ts",
+      "branchName": "nightops/task-modules-13-token-generator-01233abe",
+      "issueKeys": [
+        "AaKJbsCjlCKMl7Apj8uM"
+      ],
+      "issueSummaries": [
+        "[VULNERABILITY/MAJOR] typescript:S2245: Make sure that using this pseudorandom number generator is safe here."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 108124,
+        "outputTokens": 953,
+        "costUsd": 0.013747
+      },
+      "updatedAt": "2026-12-23T06:56:04.026Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-13-token-generator-01233abe",
+      "tirionSummary": "The SonarQube vulnerability (typescript:S2245) in `src/modules/13-token-generator.ts` was caused by the use of `Math.random()`, which is a pseudorandom number generator unsuitable for security-sensitive tokens. \n\n- **Root Cause**: `Math.random()` was used to generate password reset tokens.\n- **Fix Applied**: Replaced `Math.random()` with cryptographically secure random values via Node.js `crypto.randomBytes(8).toString(\"hex\")`.\n- **Tests Added**: Added focused unit tests in `tests/13-token-generator.test.ts` verifying token format, prefix matching, user ID inclusion, and uniqueness.",
+      "tirionSessionId": "sess_61bbf0158e96e22c",
+      "commitSha": "b276971796e7731ad7f8df58cd63c46502e44d94",
+      "prNumber": 20,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/20",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-15-otp-code-cc30daa7": {
+      "taskId": "task-modules-15-otp-code-cc30daa7",
+      "filePath": "src/modules/15-otp-code.ts",
+      "branchName": "nightops/task-modules-15-otp-code-cc30daa7",
+      "issueKeys": [
+        "AaKMmy_pzAHrD9iMgoBS"
+      ],
+      "issueSummaries": [
+        "[VULNERABILITY/MAJOR] typescript:S2245: Make sure that using this pseudorandom number generator is safe here."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 117056,
+        "outputTokens": 662,
+        "costUsd": 0.01305
+      },
+      "updatedAt": "2026-12-23T07:11:33.267Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-15-otp-code-cc30daa7",
+      "tirionSummary": "The SonarQube vulnerability finding regarding `Math.random()` in `src/modules/15-otp-code.ts` has been successfully resolved.\n\n### Summary of Changes:\n1. **Root Cause:** `Math.random()` is a pseudorandom number generator unsuitable for security-sensitive cryptographic operations or verification tokens (SonarQube `typescript:S2245`).\n2. **Fix Applied:** Replaced `Math.random()` with cryptographically secure random bytes via Node.js `crypto.randomBytes()`, formatting the output as a secure hex string while preserving the exact `otp_...` token prefix and return type format.\n3. **Tests Added:** Added focused unit tests in `tests/15-otp-code.test.ts` to verify the generated verification OTP format and uniqueness.",
+      "tirionSessionId": "sess_707e5e4c09f1b311",
+      "commitSha": "ba81c379bd6d31092dea7591f6445056e61fc071",
+      "prNumber": 21,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/21",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-17-api-nonce-6e126fff": {
+      "taskId": "task-modules-17-api-nonce-6e126fff",
+      "filePath": "src/modules/17-api-nonce.ts",
+      "branchName": "nightops/task-modules-17-api-nonce-6e126fff",
+      "issueKeys": [
+        "AaKJbsCllCKMl7Apj8uO"
+      ],
+      "issueSummaries": [
+        "[VULNERABILITY/MAJOR] typescript:S2245: Make sure that using this pseudorandom number generator is safe here."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 138690,
+        "outputTokens": 699,
+        "costUsd": 0.017767
+      },
+      "updatedAt": "2026-12-23T07:26:53.095Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-17-api-nonce-6e126fff",
+      "tirionSummary": "The root cause of the SonarQube S2245 vulnerability finding in `src/modules/17-api-nonce.ts` was the use of `Math.random()` to generate cryptographic nonces. The fix replaced `Math.random()` with cryptographically secure random bytes using Node.js's built-in `crypto.randomBytes(4).toString(\"hex\")`. Finally, the focused unit test in `tests/baseline.test.ts` was updated to verify nonce uniqueness and correct formatting.",
+      "tirionSessionId": "sess_7f550739cfed08f0",
+      "commitSha": "dd4f4430ff3a1b8e174fa63f654e89a3e4e1db3d",
+      "prNumber": 22,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/22",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-19-invite-code-621e29e7": {
+      "taskId": "task-modules-19-invite-code-621e29e7",
+      "filePath": "src/modules/19-invite-code.ts",
+      "branchName": "nightops/task-modules-19-invite-code-621e29e7",
+      "issueKeys": [
+        "AaKJbsCdlCKMl7Apj8uH"
+      ],
+      "issueSummaries": [
+        "[VULNERABILITY/MAJOR] typescript:S2245: Make sure that using this pseudorandom number generator is safe here."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 220308,
+        "outputTokens": 995,
+        "costUsd": 0.021938
+      },
+      "updatedAt": "2026-12-23T07:44:45.260Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-19-invite-code-621e29e7",
+      "tirionSummary": "The SonarQube vulnerability finding `typescript:S2245` in `src/modules/19-invite-code.ts` was caused by the use of the insecure pseudo-random number generator `Math.random()` to generate workspace invite code secrets. The fix replaces `Math.random()` with cryptographically secure random bytes from `node:crypto` (`randomBytes`). Focused unit tests were added in `tests/19-invite-code.test.ts` to verify the correct format and uniqueness of the minted invite codes, and TypeScript compilation was successfully verified.",
+      "tirionSessionId": "sess_626de6e471deceb7",
+      "commitSha": "96b77524137a1f57830b5876c59e325978e6162f",
+      "prNumber": 23,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/23",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-20-telemetry-beacon-27ca2714": {
+      "taskId": "task-modules-20-telemetry-beacon-27ca2714",
+      "filePath": "src/modules/20-telemetry-beacon.ts",
+      "branchName": "nightops/task-modules-20-telemetry-beacon-27ca2714",
+      "issueKeys": [
+        "AaKMmy_czAHrD9iMgoBP"
+      ],
+      "issueSummaries": [
+        "[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 70434,
+        "outputTokens": 440,
+        "costUsd": 0.012358
+      },
+      "updatedAt": "2026-12-23T07:56:12.722Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-20-telemetry-beacon-27ca2714",
+      "tirionSummary": "Fixed the SonarQube rule typescript:S2871 issue in `src/modules/20-telemetry-beacon.ts` by passing an explicit comparison function `(a, b) => a - b` to `Array.prototype.sort()` to avoid default alphabetical sorting. Updated the unit test in `tests/baseline.test.ts` to verify numerical sorting and tested successfully with TypeScript compilation (`tsc --noEmit`).",
+      "tirionSessionId": "sess_4db5d39e057c179f",
+      "commitSha": "9a6d65ed3b38100b8022b29e4d94fe10051d89a6",
+      "prNumber": 24,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/24",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-23-loyalty-points-3f6f146f": {
+      "taskId": "task-modules-23-loyalty-points-3f6f146f",
+      "filePath": "src/modules/23-loyalty-points.ts",
+      "branchName": "nightops/task-modules-23-loyalty-points-3f6f146f",
+      "issueKeys": [
+        "AaKMmy_mzAHrD9iMgoBR"
+      ],
+      "issueSummaries": [
+        "[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 226814,
+        "outputTokens": 1087,
+        "costUsd": 0.022464
+      },
+      "updatedAt": "2026-12-23T08:11:10.822Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-23-loyalty-points-3f6f146f",
+      "tirionSummary": "The root cause of SonarQube rule typescript:S2871 in `src/modules/23-loyalty-points.ts` was calling `.sort()` without a compare function, which converts elements to strings and sorts them alphabetically. The fix supplied a numerical comparator `(a, b) => a - b` to `.sort()`, ensuring correct numeric sorting of `recentScores`. Focused unit tests were added in `tests/loyalty-points.test.ts` covering standard, PLUS, VIP tiers, default parameters, and numerical sorting order. TypeScript typechecking (`tsc --noEmit`) passed successfully.",
+      "tirionSessionId": "sess_9e45af4d6d58a350",
+      "commitSha": "38e7e35e080e5c9cf8520b7fbd9822766de239b4",
+      "prNumber": 25,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/25",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-33-cache-key-edebc8e9": {
+      "taskId": "task-modules-33-cache-key-edebc8e9",
+      "filePath": "src/modules/33-cache-key.ts",
+      "branchName": "nightops/task-modules-33-cache-key-edebc8e9",
+      "issueKeys": [
+        "AaKMmy_izAHrD9iMgoBQ"
+      ],
+      "issueSummaries": [
+        "[VULNERABILITY/MAJOR] typescript:S2245: Make sure that using this pseudorandom number generator is safe here."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 111860,
+        "outputTokens": 672,
+        "costUsd": 0.018914
+      },
+      "updatedAt": "2026-12-23T08:26:48.166Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-33-cache-key-edebc8e9",
+      "tirionSummary": "The root cause of the SonarQube warning was the use of `Math.random()` in `src/modules/33-cache-key.ts`, which triggered rule typescript:S2245 for unsafe pseudorandom number generation. The fix removed the unused pseudorandom session secret entirely from `buildLedgerCacheKey`. Focused unit tests were also added in `tests/baseline.test.ts` to verify correct cache key formatting and edge case handling for page numbers.",
+      "tirionSessionId": "sess_9f64194a18858d90",
+      "commitSha": "7862621f1a2b3a6982ef60e8b769f7a29871d5b3",
+      "prNumber": 26,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/26",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-36-metric-aggregator-d3e562e4": {
+      "taskId": "task-modules-36-metric-aggregator-d3e562e4",
+      "filePath": "src/modules/36-metric-aggregator.ts",
+      "branchName": "nightops/task-modules-36-metric-aggregator-d3e562e4",
+      "issueKeys": [
+        "AaKMmy_9zAHrD9iMgoBY"
+      ],
+      "issueSummaries": [
+        "[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 97822,
+        "outputTokens": 805,
+        "costUsd": 0.020707
+      },
+      "updatedAt": "2026-12-23T08:41:08.149Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-36-metric-aggregator-d3e562e4",
+      "tirionSummary": "The SonarQube finding (Rule `typescript:S2871`) was caused by calling `.sort()` without a compare function on numeric retry counts, which defaults to alphabetical/lexicographical string sorting and can incorrectly sort numbers (e.g. placing `10` before `2`). \n\n- **Root Cause:** Default `.sort()` sorts elements as strings.\n- **Fix:** Provided an explicit numeric comparator function `(a, b) => a - b` to `.sort()`.\n- **Tests Added:** Added robust unit tests in `tests/baseline.test.ts` covering empty inputs, total failures, partial degradation, healthy runs with and without retries, and verifying that multi-digit retry counts (such as `2` vs `10`) are sorted correctly numerically.",
+      "tirionSessionId": "sess_083bd0eac128d165",
+      "commitSha": "6fc30986bc673ccdc41bf016093221992211ebc3",
+      "prNumber": 27,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/27",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-01-pricing-tier-d9e108e4": {
+      "taskId": "task-modules-01-pricing-tier-d9e108e4",
+      "filePath": "src/modules/01-pricing-tier.ts",
+      "branchName": "nightops/task-modules-01-pricing-tier-d9e108e4",
+      "issueKeys": [
+        "AaKJbsCflCKMl7Apj8uJ"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S1862: This condition is covered by the one on line 7"
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 97814,
+        "outputTokens": 948,
+        "costUsd": 0.012771
+      },
+      "updatedAt": "2026-12-23T08:56:00.052Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-01-pricing-tier-d9e108e4",
+      "tirionSummary": "The SonarQube bug (Rule typescript:S1862) on line 11 was caused by an unreachable duplicate `else if (tier === \"GOLD\")` branch, since any `\"GOLD\"` tier input is already fully matched and handled by the earlier `else if (tier === \"GOLD\")` condition on line 7. \n\nThe fix removed the redundant branch from `src/modules/01-pricing-tier.ts` while preserving all intended tier discount behaviors (`PLATINUM`, `GOLD`, `SILVER`, and default fallback). Furthermore, dedicated unit tests were added in `tests/pricing-tier.test.ts` covering positive subtotals across all valid tiers, non-positive subtotals, and unknown/invalid tiers.",
+      "tirionSessionId": "sess_e47fa15969430e7b",
+      "commitSha": "d6e94e807fd7433b448c651872af72095e8cc59b",
+      "prNumber": 28,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/28",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-02-tax-calculator-d612e7cd": {
+      "taskId": "task-modules-02-tax-calculator-d612e7cd",
+      "filePath": "src/modules/02-tax-calculator.ts",
+      "branchName": "nightops/task-modules-02-tax-calculator-d612e7cd",
+      "issueKeys": [
+        "AaKJbsCilCKMl7Apj8uL"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S2688: Use the isNaN function to compare with NaN."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 83142,
+        "outputTokens": 504,
+        "costUsd": 0.01065
+      },
+      "updatedAt": "2026-12-23T10:11:34.568Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-02-tax-calculator-d612e7cd",
+      "tirionSummary": "The SonarQube rule typescript:S2688 (comparing with `NaN` directly using `===` always evaluates to false because `NaN !== NaN`) was fixed by replacing `taxRate === Number.NaN` with `Number.isNaN(taxRate)`. Focused unit tests were added in `tests/baseline.test.ts` to verify correct handling of `NaN` tax rates alongside standard calculations. TypeScript compilation successfully verified with zero errors.",
+      "tirionSessionId": "sess_0efe022ecc7e3c24",
+      "commitSha": "99319d43d33c277b3c3bb5bff4fc0edcde8662f1",
+      "prNumber": 29,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/29",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-04-discount-cap-d418ac9b": {
+      "taskId": "task-modules-04-discount-cap-d418ac9b",
+      "filePath": "src/modules/04-discount-cap.ts",
+      "branchName": "nightops/task-modules-04-discount-cap-d418ac9b",
+      "issueKeys": [
+        "AaKJbsCelCKMl7Apj8uI"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S1764: Correct one of the identical sub-expressions on both sides of operator \"&&\""
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 70216,
+        "outputTokens": 544,
+        "costUsd": 0.009735
+      },
+      "updatedAt": "2026-12-23T10:26:07.763Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-04-discount-cap-d418ac9b",
+      "tirionSummary": "Root cause: `src/modules/04-discount-cap.ts` contained an identical sub-expression on both sides of the `&&` operator (`subtotal > 0 && subtotal > 0`), which triggered SonarQube rule typescript:S1764. The fix simplifies the conditional check to `subtotal > 0`. Focused unit tests were added in `tests/04-discount-cap.test.ts` covering valid discounts, caps, negative requests, and zero or negative subtotals.",
+      "tirionSessionId": "sess_c40f8a5b5b643aaf",
+      "commitSha": "31b73d35734b12a110fcdbf82a5cc39ddc4a8a0f",
+      "prNumber": 30,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/30",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-05-refund-window-8e51bc22": {
+      "taskId": "task-modules-05-refund-window-8e51bc22",
+      "filePath": "src/modules/05-refund-window.ts",
+      "branchName": "nightops/task-modules-05-refund-window-8e51bc22",
+      "issueKeys": [
+        "AaKJbsCmlCKMl7Apj8uP"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S1862: This condition is covered by the one on line 7"
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 84165,
+        "outputTokens": 960,
+        "costUsd": 0.011804
+      },
+      "updatedAt": "2026-12-23T10:41:04.145Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-05-refund-window-8e51bc22",
+      "tirionSummary": "Root cause: `src/modules/05-refund-window.ts` contained an unreachable `else if (daysElapsed <= 14)` block on line 11 because any `daysElapsed` value less than or equal to 14 was already fully captured and returned by the preceding `daysElapsed <= 7` or `daysElapsed <= 14` checks (SonarQube rule typescript:S1862).\n\nFix: Removed the redundant second `daysElapsed <= 14` condition.\n\nTests added: Added a comprehensive unit test suite in `tests/refund-window.test.ts` covering negative days, boundary values for each tier (0-7, 8-14, 15-30), and values greater than 30.",
+      "tirionSessionId": "sess_497eaa6e4fd6281a",
+      "commitSha": "7825c4e626778025fb078f0ae2dc8928ca0823d4",
+      "prNumber": 31,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/31",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-06-currency-rounding-91446c6e": {
+      "taskId": "task-modules-06-currency-rounding-91446c6e",
+      "filePath": "src/modules/06-currency-rounding.ts",
+      "branchName": "nightops/task-modules-06-currency-rounding-91446c6e",
+      "issueKeys": [
+        "AaKJbsCnlCKMl7Apj8uQ"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S2688: Use the isNaN function to compare with NaN."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 95898,
+        "outputTokens": 590,
+        "costUsd": 0.011767
+      },
+      "updatedAt": "2026-12-23T10:56:04.810Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-06-currency-rounding-91446c6e",
+      "tirionSummary": "The SonarQube bug (TypeScript rule S2688) caused `rawAmount === Number.NaN` to always evaluate to false because `NaN` is unequal to itself in JavaScript. We fixed this by replacing the direct equality check with `Number.isNaN(rawAmount)`. Additionally, we added focused unit tests in `tests/06-currency-rounding.test.ts` covering normal rounding, NaN inputs, and negative values.",
+      "tirionSessionId": "sess_45fb953660a83801",
+      "commitSha": "ff154289742acd3d0aa5ccf1b317733d552b88e5",
+      "prNumber": 32,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/32",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-08-fraud-threshold-27635e4f": {
+      "taskId": "task-modules-08-fraud-threshold-27635e4f",
+      "filePath": "src/modules/08-fraud-threshold.ts",
+      "branchName": "nightops/task-modules-08-fraud-threshold-27635e4f",
+      "issueKeys": [
+        "AaKJbsCplCKMl7Apj8uS"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S1764: Correct one of the identical sub-expressions on both sides of operator \"||\""
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 82822,
+        "outputTokens": 604,
+        "costUsd": 0.010837
+      },
+      "updatedAt": "2026-12-23T11:10:58.254Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-08-fraud-threshold-27635e4f",
+      "tirionSummary": "The root cause was an identical sub-expression duplication on both sides of the `||` operator (`riskScore >= 80 || riskScore >= 80`), flagged by SonarQube as S1764. The fix simplified the return expression to `riskScore >= 80` while preserving the intended allowlist check and domain behavior. Comprehensive unit tests covering threshold boundaries (risk score < 80, >= 80) and allowlist overrides were added in `tests/fraud-threshold.test.ts`.",
+      "tirionSessionId": "sess_bc7cfb0b6c36dc09",
+      "commitSha": "aef8e2d0404324069d62d2291dc6e253a05d0047",
+      "prNumber": 33,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/33",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-09-sla-escalation-d41da07b": {
+      "taskId": "task-modules-09-sla-escalation-d41da07b",
+      "filePath": "src/modules/09-sla-escalation.ts",
+      "branchName": "nightops/task-modules-09-sla-escalation-d41da07b",
+      "issueKeys": [
+        "AaKJbsCglCKMl7Apj8uK"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S1862: This condition is covered by the one on line 4"
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 112588,
+        "outputTokens": 879,
+        "costUsd": 0.013753
+      },
+      "updatedAt": "2026-12-23T11:26:09.614Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-09-sla-escalation-d41da07b",
+      "tirionSummary": "Root cause: A duplicate `else if (severity === \"HIGH\")` condition on line 8 shadowed any branch or default for `\"LOW\"` severity, making it unreachable and triggering SonarQube rule typescript:S1862.\nFix: Corrected the redundant condition to check for `\"LOW\"` severity (`return 480;`), preserving intended domain escalation rules.\nTests added: Created `tests/09-sla-escalation.test.ts` covering all severities (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, and unknown fallback values).",
+      "tirionSessionId": "sess_5fd26e6969aa9df3",
+      "commitSha": "845ba1a9c5d00b48834cbe05b527ece79e1ba319",
+      "prNumber": 34,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/34",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-10-payout-split-0e423c9a": {
+      "taskId": "task-modules-10-payout-split-0e423c9a",
+      "filePath": "src/modules/10-payout-split.ts",
+      "branchName": "nightops/task-modules-10-payout-split-0e423c9a",
+      "issueKeys": [
+        "AaKJbsCrlCKMl7Apj8uT"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S2688: Use the isNaN function to compare with NaN."
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 81389,
+        "outputTokens": 583,
+        "costUsd": 0.013109
+      },
+      "updatedAt": "2026-12-23T11:41:06.657Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-10-payout-split-0e423c9a",
+      "tirionSummary": "The root cause of the SonarQube S2688 finding was the direct comparison `feeRatio === Number.NaN`, which always evaluates to false because `NaN` is not equal to itself in JavaScript/TypeScript. We fixed this by replacing the check with `Number.isNaN(feeRatio)`. Additionally, we added focused unit tests under `tests/modules/10-payout-split.test.ts` covering standard net payout calculation, `NaN` fee ratios, and non-positive gross amounts.",
+      "tirionSessionId": "sess_b3813a9bb506403e",
+      "commitSha": "2a3a3be8c9a0fbb149e1ddb6b4794fb7c5b5b6de",
+      "prNumber": 35,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/35",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-12-quota-guard-3b79bbba": {
+      "taskId": "task-modules-12-quota-guard-3b79bbba",
+      "filePath": "src/modules/12-quota-guard.ts",
+      "branchName": "nightops/task-modules-12-quota-guard-3b79bbba",
+      "issueKeys": [
+        "AaKJbsCclCKMl7Apj8uG"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S1764: Correct one of the identical sub-expressions on both sides of operator \"&&\""
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 83281,
+        "outputTokens": 631,
+        "costUsd": 0.01102
+      },
+      "updatedAt": "2026-12-23T11:56:00.816Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-12-quota-guard-3b79bbba",
+      "tirionSummary": "The SonarQube S1764 finding in `src/modules/12-quota-guard.ts` was caused by identical sub-expressions on both sides of the `&&` operator. \n\n- **Root Cause**: The return statement redundantly checked `currentUsage >= hardLimit && currentUsage >= hardLimit`.\n- **Fix Applied**: Simplified the expression to a single `currentUsage >= hardLimit` check.\n- **Tests Added**: Expanded unit tests in `tests/baseline.test.ts` covering quota exhaustion at limit, above limit, below limit, and edge cases with zero or negative hard limits.",
+      "tirionSessionId": "sess_099a46d01d77d79c",
+      "commitSha": "40413028399225f7afa4af5bcc3cd12047bb01d4",
+      "prNumber": 36,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/36",
+      "sonarGateStatus": "OK"
+    },
+    "task-modules-14-webhook-endpoint-88508d60": {
+      "taskId": "task-modules-14-webhook-endpoint-88508d60",
+      "filePath": "src/modules/14-webhook-endpoint.ts",
+      "branchName": "nightops/task-modules-14-webhook-endpoint-88508d60",
+      "issueKeys": [
+        "AaKMmy_1zAHrD9iMgoBV"
+      ],
+      "issueSummaries": [
+        "[BUG/MAJOR] typescript:S1764: Correct one of the identical sub-expressions on both sides of operator \"&&\""
+      ],
+      "status": "VERIFIED_READY_FOR_MORNING_MERGE",
+      "attempts": 1,
+      "tokenUsage": {
+        "inputTokens": 124497,
+        "outputTokens": 678,
+        "costUsd": 0.017442
+      },
+      "updatedAt": "2026-12-23T12:11:57.552Z",
+      "worktreePath": "C:\\Users\\kulde\\.gemini\\antigravity\\scratch\\nightops\\workspaces\\worktrees\\task-modules-14-webhook-endpoint-88508d60",
+      "tirionSummary": "The SonarQube bug (TypeScript rule S1764) in `src/modules/14-webhook-endpoint.ts` was caused by identical sub-expressions on both sides of the logical AND operator (`clean.length > 0 && clean.length > 0`). \n\nWe resolved this by simplifying the condition to `clean.length > 0`, ensuring clean TypeScript compilation. Additionally, we expanded the unit test coverage in `tests/baseline.test.ts` to verify valid tenant slugs, special characters/sanitization, and empty/whitespace inputs returning the default webhook URL.",
+      "tirionSessionId": "sess_71c635764c19f059",
+      "commitSha": "83a15e91c220de589b26b972e10b9f8f7402fd43",
+      "prNumber": 37,
+      "prUrl": "https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/37",
+      "sonarGateStatus": "OK"
+    }
+  }
+}

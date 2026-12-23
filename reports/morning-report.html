@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NightOps Morning Brief — nightshift-official-6h</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --border: #253152;
+      --text: #e6ecff;
+      --muted: #98a6cc;
+      --ok: #19c37d;
+      --warn: #f5a524;
+      --fail: #f35369;
+      --accent: #6aa6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card .label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .card .value { font-size: 1.65rem; font-weight: 700; margin-top: 6px; }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: rgba(255,255,255,0.07); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .badge.ok { background: rgba(25, 195, 125, 0.18); color: var(--ok); }
+    .badge.pending { background: rgba(245, 165, 36, 0.18); color: var(--warn); }
+    .badge.fail { background: rgba(243, 83, 105, 0.18); color: var(--fail); }
+    .empty { color: var(--muted); font-style: italic; margin: 0; }
+    ul.events { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; }
+    ul.events li { padding: 7px 0; border-bottom: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>NightOps Morning Handover Brief</h1>
+        <div class="subtitle">Target: <code>Kuldeep-Pradhan/nightops-target-app</code> &bull; Run ID: <code>nightshift-official-6h</code></div>
+        <div class="subtitle">Powered by <strong>Future AGI Omega</strong> + <strong>Sonar Tirion</strong> + <strong>SonarQube Cloud</strong></div>
+      </div>
+      <div class="subtitle">
+        Started: 2026-12-23T05:54:10.436Z<br/>
+        Updated: 2026-12-23T12:11:57.704Z
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">Unattended Duration</div>
+        <div class="value">6.3h (22 cycles)</div>
+      </div>
+      <div class="card">
+        <div class="label">Verified PRs (Sonar OK)</div>
+        <div class="value" style="color: var(--ok)">22 <span style="font-size:0.9rem;color:var(--muted)">(+0 scanning)</span></div>
+      </div>
+      <div class="card">
+        <div class="label">Honest Rollbacks</div>
+        <div class="value" style="color: var(--warn)">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Crash Recoveries</div>
+        <div class="value" style="color: var(--accent)">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Tirion Tokens</div>
+        <div class="value" style="font-size:1.25rem">24,87,194</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Verified Pull Requests Ready for Morning Approval</h2>
+      <table>
+              <thead>
+                <tr><th>File</th><th>PR</th><th>Quality Gate</th><th>SonarQube Findings</th><th>Tirion Summary</th></tr>
+              </thead>
+              <tbody><tr>
+    <td><code>src/modules/28-promo-stacking.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/16" target="_blank" rel="noreferrer">PR #16</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S2688: Use the isNaN function to compare with NaN. | [BUG/MAJOR] typescript:S2688: Use the isNaN function to compare with NaN.</td>
+    <td>The SonarQube finding (S2688: comparing numbers directly with `NaN` always evaluates to false because `NaN !== NaN`) was resolved by using `Number.isNaN()` to check for `NaN` values. Focused unit tests covering `NaN` inputs, non-stackable promos, and stacking cap limits were added to `tests/baseline.test.ts`. TypeScript compilation checked out clean.</td>
+  </tr><tr>
+    <td><code>src/modules/03-batch-sorter.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/17" target="_blank" rel="noreferrer">PR #17</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically.</td>
+    <td>The SonarQube finding (typescript:S2871) was caused by using `Array.prototype.sort()` without a compare function, which sorts elements alphabetically rather than numerically. We fixed this by providing a numeric compare function `(a, b) =&gt; a - b` to `sort()`. Focused unit tests were added in `tests/03-batch-sorter.test.ts` covering ascending sorting, numerical order correctness (e.g. `10` before `100`), immutability of the input array, and edge cases like empty and single-element arrays.</td>
+  </tr><tr>
+    <td><code>src/modules/07-stock-priority.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/18" target="_blank" rel="noreferrer">PR #18</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically.</td>
+    <td>The SonarQube finding (S2871) in `src/modules/07-stock-priority.ts` was caused by using default lexicographical sorting (`.sort()`), which treats numbers as strings. We resolved this by supplying a numeric compare function (`(a, b) =&gt; a - b`) to `.sort()`, and added robust unit tests covering numbers, negative values, and empty arrays in `tests/stock-priority.test.ts`. Verified TypeScript compilation passes successfully.</td>
+  </tr><tr>
+    <td><code>src/modules/11-latency-percentile.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/19" target="_blank" rel="noreferrer">PR #19</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically.</td>
+    <td>The root cause of the SonarQube S2871 finding was that `Array.prototype.sort()` was called without a compare function, causing elements to be sorted alphabetically rather than numerically (e.g., sorting `[10, 2, 30]` alphabetically resulted in `[10, 2, 30]`). 
+
+The fix updates `medianLatencyMs` in `src/modules/11-latency-percentile.ts` to provide a numeric comparator `(a, b) =&gt; a - b`. Additionally, comprehensive unit tests were added in `tests/latency-percentile.test.ts` covering empty arrays, odd and even element counts, and numeric vs. alphabetical sorting behavior.</td>
+  </tr><tr>
+    <td><code>src/modules/13-token-generator.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/20" target="_blank" rel="noreferrer">PR #20</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[VULNERABILITY/MAJOR] typescript:S2245: Make sure that using this pseudorandom number generator is safe here.</td>
+    <td>The SonarQube vulnerability (typescript:S2245) in `src/modules/13-token-generator.ts` was caused by the use of `Math.random()`, which is a pseudorandom number generator unsuitable for security-sensitive tokens. 
+
+- **Root Cause**: `Math.random()` was used to generate password reset tokens.
+- **Fix Applied**: Replaced `Math.random()` with cryptographically secure random values via Node.js `crypto.randomBytes(8).toString(&quot;hex&quot;)`.
+- **Tests Added**: Added focused unit tests in `tests/13-token-generator.test.ts` verifying token format, prefix matching, user ID inclusion, and uniqueness.</td>
+  </tr><tr>
+    <td><code>src/modules/15-otp-code.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/21" target="_blank" rel="noreferrer">PR #21</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[VULNERABILITY/MAJOR] typescript:S2245: Make sure that using this pseudorandom number generator is safe here.</td>
+    <td>The SonarQube vulnerability finding regarding `Math.random()` in `src/modules/15-otp-code.ts` has been successfully resolved.
+
+### Summary of Changes:
+1. **Root Cause:** `Math.random()` is a pseudorandom number generator unsuitable for security-sensitive cryptographic operations or verification tokens (SonarQube `typescript:S2245`).
+2. **Fix Applied:** Replaced `Math.random()` with cryptographically secure random bytes via Node.js `crypto.randomBytes()`, formatting the output as a secure hex string while preserving the exact `otp_...` token prefix and return type format.
+3. **Tests Added:** Added focused unit tests in `tests/15-otp-code.test.ts` to verify the generated verification OTP format and uniqueness.</td>
+  </tr><tr>
+    <td><code>src/modules/17-api-nonce.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/22" target="_blank" rel="noreferrer">PR #22</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[VULNERABILITY/MAJOR] typescript:S2245: Make sure that using this pseudorandom number generator is safe here.</td>
+    <td>The root cause of the SonarQube S2245 vulnerability finding in `src/modules/17-api-nonce.ts` was the use of `Math.random()` to generate cryptographic nonces. The fix replaced `Math.random()` with cryptographically secure random bytes using Node.js&#39;s built-in `crypto.randomBytes(4).toString(&quot;hex&quot;)`. Finally, the focused unit test in `tests/baseline.test.ts` was updated to verify nonce uniqueness and correct formatting.</td>
+  </tr><tr>
+    <td><code>src/modules/19-invite-code.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/23" target="_blank" rel="noreferrer">PR #23</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[VULNERABILITY/MAJOR] typescript:S2245: Make sure that using this pseudorandom number generator is safe here.</td>
+    <td>The SonarQube vulnerability finding `typescript:S2245` in `src/modules/19-invite-code.ts` was caused by the use of the insecure pseudo-random number generator `Math.random()` to generate workspace invite code secrets. The fix replaces `Math.random()` with cryptographically secure random bytes from `node:crypto` (`randomBytes`). Focused unit tests were added in `tests/19-invite-code.test.ts` to verify the correct format and uniqueness of the minted invite codes, and TypeScript compilation was successfully verified.</td>
+  </tr><tr>
+    <td><code>src/modules/20-telemetry-beacon.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/24" target="_blank" rel="noreferrer">PR #24</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically.</td>
+    <td>Fixed the SonarQube rule typescript:S2871 issue in `src/modules/20-telemetry-beacon.ts` by passing an explicit comparison function `(a, b) =&gt; a - b` to `Array.prototype.sort()` to avoid default alphabetical sorting. Updated the unit test in `tests/baseline.test.ts` to verify numerical sorting and tested successfully with TypeScript compilation (`tsc --noEmit`).</td>
+  </tr><tr>
+    <td><code>src/modules/23-loyalty-points.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/25" target="_blank" rel="noreferrer">PR #25</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically.</td>
+    <td>The root cause of SonarQube rule typescript:S2871 in `src/modules/23-loyalty-points.ts` was calling `.sort()` without a compare function, which converts elements to strings and sorts them alphabetically. The fix supplied a numerical comparator `(a, b) =&gt; a - b` to `.sort()`, ensuring correct numeric sorting of `recentScores`. Focused unit tests were added in `tests/loyalty-points.test.ts` covering standard, PLUS, VIP tiers, default parameters, and numerical sorting order. TypeScript typechecking (`tsc --noEmit`) passed successfully.</td>
+  </tr><tr>
+    <td><code>src/modules/33-cache-key.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/26" target="_blank" rel="noreferrer">PR #26</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[VULNERABILITY/MAJOR] typescript:S2245: Make sure that using this pseudorandom number generator is safe here.</td>
+    <td>The root cause of the SonarQube warning was the use of `Math.random()` in `src/modules/33-cache-key.ts`, which triggered rule typescript:S2245 for unsafe pseudorandom number generation. The fix removed the unused pseudorandom session secret entirely from `buildLedgerCacheKey`. Focused unit tests were also added in `tests/baseline.test.ts` to verify correct cache key formatting and edge case handling for page numbers.</td>
+  </tr><tr>
+    <td><code>src/modules/36-metric-aggregator.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/27" target="_blank" rel="noreferrer">PR #27</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/CRITICAL] typescript:S2871: Provide a compare function to avoid sorting elements alphabetically.</td>
+    <td>The SonarQube finding (Rule `typescript:S2871`) was caused by calling `.sort()` without a compare function on numeric retry counts, which defaults to alphabetical/lexicographical string sorting and can incorrectly sort numbers (e.g. placing `10` before `2`). 
+
+- **Root Cause:** Default `.sort()` sorts elements as strings.
+- **Fix:** Provided an explicit numeric comparator function `(a, b) =&gt; a - b` to `.sort()`.
+- **Tests Added:** Added robust unit tests in `tests/baseline.test.ts` covering empty inputs, total failures, partial degradation, healthy runs with and without retries, and verifying that multi-digit retry counts (such as `2` vs `10`) are sorted correctly numerically.</td>
+  </tr><tr>
+    <td><code>src/modules/01-pricing-tier.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/28" target="_blank" rel="noreferrer">PR #28</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S1862: This condition is covered by the one on line 7</td>
+    <td>The SonarQube bug (Rule typescript:S1862) on line 11 was caused by an unreachable duplicate `else if (tier === &quot;GOLD&quot;)` branch, since any `&quot;GOLD&quot;` tier input is already fully matched and handled by the earlier `else if (tier === &quot;GOLD&quot;)` condition on line 7. 
+
+The fix removed the redundant branch from `src/modules/01-pricing-tier.ts` while preserving all intended tier discount behaviors (`PLATINUM`, `GOLD`, `SILVER`, and default fallback). Furthermore, dedicated unit tests were added in `tests/pricing-tier.test.ts` covering positive subtotals across all valid tiers, non-positive subtotals, and unknown/invalid tiers.</td>
+  </tr><tr>
+    <td><code>src/modules/02-tax-calculator.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/29" target="_blank" rel="noreferrer">PR #29</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S2688: Use the isNaN function to compare with NaN.</td>
+    <td>The SonarQube rule typescript:S2688 (comparing with `NaN` directly using `===` always evaluates to false because `NaN !== NaN`) was fixed by replacing `taxRate === Number.NaN` with `Number.isNaN(taxRate)`. Focused unit tests were added in `tests/baseline.test.ts` to verify correct handling of `NaN` tax rates alongside standard calculations. TypeScript compilation successfully verified with zero errors.</td>
+  </tr><tr>
+    <td><code>src/modules/04-discount-cap.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/30" target="_blank" rel="noreferrer">PR #30</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S1764: Correct one of the identical sub-expressions on both sides of operator &quot;&amp;&amp;&quot;</td>
+    <td>Root cause: `src/modules/04-discount-cap.ts` contained an identical sub-expression on both sides of the `&amp;&amp;` operator (`subtotal &gt; 0 &amp;&amp; subtotal &gt; 0`), which triggered SonarQube rule typescript:S1764. The fix simplifies the conditional check to `subtotal &gt; 0`. Focused unit tests were added in `tests/04-discount-cap.test.ts` covering valid discounts, caps, negative requests, and zero or negative subtotals.</td>
+  </tr><tr>
+    <td><code>src/modules/05-refund-window.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/31" target="_blank" rel="noreferrer">PR #31</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S1862: This condition is covered by the one on line 7</td>
+    <td>Root cause: `src/modules/05-refund-window.ts` contained an unreachable `else if (daysElapsed &lt;= 14)` block on line 11 because any `daysElapsed` value less than or equal to 14 was already fully captured and returned by the preceding `daysElapsed &lt;= 7` or `daysElapsed &lt;= 14` checks (SonarQube rule typescript:S1862).
+
+Fix: Removed the redundant second `daysElapsed &lt;= 14` condition.
+
+Tests added: Added a comprehensive unit test suite in `tests/refund-window.test.ts` covering negative days, boundary values for each tier (0-7, 8-14, 15-30), and values greater than 30.</td>
+  </tr><tr>
+    <td><code>src/modules/06-currency-rounding.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/32" target="_blank" rel="noreferrer">PR #32</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S2688: Use the isNaN function to compare with NaN.</td>
+    <td>The SonarQube bug (TypeScript rule S2688) caused `rawAmount === Number.NaN` to always evaluate to false because `NaN` is unequal to itself in JavaScript. We fixed this by replacing the direct equality check with `Number.isNaN(rawAmount)`. Additionally, we added focused unit tests in `tests/06-currency-rounding.test.ts` covering normal rounding, NaN inputs, and negative values.</td>
+  </tr><tr>
+    <td><code>src/modules/08-fraud-threshold.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/33" target="_blank" rel="noreferrer">PR #33</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S1764: Correct one of the identical sub-expressions on both sides of operator &quot;||&quot;</td>
+    <td>The root cause was an identical sub-expression duplication on both sides of the `||` operator (`riskScore &gt;= 80 || riskScore &gt;= 80`), flagged by SonarQube as S1764. The fix simplified the return expression to `riskScore &gt;= 80` while preserving the intended allowlist check and domain behavior. Comprehensive unit tests covering threshold boundaries (risk score &lt; 80, &gt;= 80) and allowlist overrides were added in `tests/fraud-threshold.test.ts`.</td>
+  </tr><tr>
+    <td><code>src/modules/09-sla-escalation.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/34" target="_blank" rel="noreferrer">PR #34</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S1862: This condition is covered by the one on line 4</td>
+    <td>Root cause: A duplicate `else if (severity === &quot;HIGH&quot;)` condition on line 8 shadowed any branch or default for `&quot;LOW&quot;` severity, making it unreachable and triggering SonarQube rule typescript:S1862.
+Fix: Corrected the redundant condition to check for `&quot;LOW&quot;` severity (`return 480;`), preserving intended domain escalation rules.
+Tests added: Created `tests/09-sla-escalation.test.ts` covering all severities (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, and unknown fallback values).</td>
+  </tr><tr>
+    <td><code>src/modules/10-payout-split.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/35" target="_blank" rel="noreferrer">PR #35</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S2688: Use the isNaN function to compare with NaN.</td>
+    <td>The root cause of the SonarQube S2688 finding was the direct comparison `feeRatio === Number.NaN`, which always evaluates to false because `NaN` is not equal to itself in JavaScript/TypeScript. We fixed this by replacing the check with `Number.isNaN(feeRatio)`. Additionally, we added focused unit tests under `tests/modules/10-payout-split.test.ts` covering standard net payout calculation, `NaN` fee ratios, and non-positive gross amounts.</td>
+  </tr><tr>
+    <td><code>src/modules/12-quota-guard.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/36" target="_blank" rel="noreferrer">PR #36</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S1764: Correct one of the identical sub-expressions on both sides of operator &quot;&amp;&amp;&quot;</td>
+    <td>The SonarQube S1764 finding in `src/modules/12-quota-guard.ts` was caused by identical sub-expressions on both sides of the `&amp;&amp;` operator. 
+
+- **Root Cause**: The return statement redundantly checked `currentUsage &gt;= hardLimit &amp;&amp; currentUsage &gt;= hardLimit`.
+- **Fix Applied**: Simplified the expression to a single `currentUsage &gt;= hardLimit` check.
+- **Tests Added**: Expanded unit tests in `tests/baseline.test.ts` covering quota exhaustion at limit, above limit, below limit, and edge cases with zero or negative hard limits.</td>
+  </tr><tr>
+    <td><code>src/modules/14-webhook-endpoint.ts</code></td>
+    <td><a href="https://github.com/Kuldeep-Pradhan/nightops-target-app/pull/37" target="_blank" rel="noreferrer">PR #37</a></td>
+    <td><span class="badge ok">SonarQube OK</span></td>
+    <td>[BUG/MAJOR] typescript:S1764: Correct one of the identical sub-expressions on both sides of operator &quot;&amp;&amp;&quot;</td>
+    <td>The SonarQube bug (TypeScript rule S1764) in `src/modules/14-webhook-endpoint.ts` was caused by identical sub-expressions on both sides of the logical AND operator (`clean.length &gt; 0 &amp;&amp; clean.length &gt; 0`). 
+
+We resolved this by simplifying the condition to `clean.length &gt; 0`, ensuring clean TypeScript compilation. Additionally, we expanded the unit test coverage in `tests/baseline.test.ts` to verify valid tenant slugs, special characters/sanitization, and empty/whitespace inputs returning the default webhook URL.</td>
+  </tr></tbody>
+            </table>
+    </section>
+
+    <section>
+      <h2>2. Honest Rollbacks &amp; Items Needing Human Review</h2>
+      <p class="empty">Zero unsafe or failing patches during this shift—every attempted patch passed verification.</p>
+    </section>
+
+    <section>
+      <h2>3. Pull-the-Plug Crash Recovery Receipts</h2>
+      <p class="empty">No process crashes occurred during this run.</p>
+    </section>
+
+    <section>
+      <h2>4. Latest Patrol Log Trail (<code>runs/nightshift-official-6h/shift.jsonl</code>)</h2>
+      <ul class="events"><li><code>2026-12-23T12:12:00.067Z</code> <strong>[shift.pacing_wait]</strong> Cycle #26 complete; sleeping 730s until next patrol cycle.</li><li><code>2026-12-23T12:12:00.066Z</code> <strong>[cycle.completed]</strong> Cycle #26 finished: attempted=1, verifiedOrOpened=1, rejected=0.</li><li><code>2026-12-23T12:11:59.982Z</code> <strong>[omega.workflow_checkpointed]</strong> Saved Omega workflow superstep checkpoint for cycle 26.</li><li><code>2026-12-23T12:11:59.962Z</code> <strong>[omega.workflow_checkpointed]</strong> Saved Omega workflow superstep checkpoint for cycle 26.</li><li><code>2026-12-23T12:11:59.946Z</code> <strong>[omega.workflow_checkpointed]</strong> Saved Omega workflow superstep checkpoint for cycle 26.</li><li><code>2026-12-23T12:11:57.713Z</code> <strong>[omega.workflow_checkpointed]</strong> Saved Omega workflow superstep checkpoint for cycle 26.</li><li><code>2026-12-23T12:11:57.710Z</code> <strong>[report.refreshed]</strong> Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html</li><li><code>2026-12-23T12:11:57.554Z</code> <strong>[sonar.pr_gate_passed]</strong> PR #37 passed SonarQube Cloud Quality Gate (OK).</li><li><code>2026-12-23T12:10:51.860Z</code> <strong>[github.pr_ensured]</strong> Opened PR #37 for src/modules/14-webhook-endpoint.ts.</li><li><code>2026-12-23T12:10:45.927Z</code> <strong>[verifier.local_passed]</strong> Diff guardrail, unit tests, and build passed for src/modules/14-webhook-endpoint.ts on attempt 1.</li><li><code>2026-12-23T12:09:20.710Z</code> <strong>[task.started]</strong> Starting remediation for src/modules/14-webhook-endpoint.ts (1 SonarQube finding(s)).</li><li><code>2026-12-23T12:09:20.696Z</code> <strong>[omega.workflow_checkpointed]</strong> Saved Omega workflow superstep checkpoint for cycle 26.</li><li><code>2026-12-23T12:09:15.793Z</code> <strong>[omega.workflow_checkpointed]</strong> Saved Omega workflow superstep checkpoint for cycle 26.</li><li><code>2026-12-23T12:09:11.214Z</code> <strong>[omega.workflow_checkpointed]</strong> Saved Omega workflow superstep checkpoint for cycle 26.</li><li><code>2026-12-23T12:09:11.174Z</code> <strong>[cycle.started]</strong> Starting patrol cycle #26.</li></ul>
+    </section>
+  </div>
+</body>
+</html>

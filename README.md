@@ -43,14 +43,22 @@ flowchart LR
 
 ---
 
-## Where to Inspect 6+ Hour Unattended Run Evidence
+## Official 6.5-Hour Unattended Run Evidence (`nightshift-official-6h`)
 
-Committed autonomous shift artifacts live under [`runs/`](./runs):
-- `runs/<runId>/night-shift.log` — Human-readable timestamped log across the full 6.5-hour shift.
-- `runs/<runId>/shift.jsonl` — Structured, secret-redacted JSONL event stream.
-- `runs/<runId>/ledger.json` — Atomic idempotency ledger (every task state, commit SHA, PR URL, Tirion session ID, token cost, and crash-recovery receipt).
-- `runs/<runId>/morning-report.md` & `morning-report.html` — Honest Morning Handover Brief summarizing verified PRs, rolled-back items needing human review, and crash recoveries.
-- `runs/<runId>/omega-workflow-runs.json` — Durable Omega workflow superstep checkpoint store.
+Committed autonomous shift artifacts live under [`runs/nightshift-official-6h/`](./runs/nightshift-official-6h):
+
+| Metric | Verified Result |
+| :--- | :--- |
+| **Continuous Unattended Window** | `2026-12-23T05:54:10.464Z` → `2026-12-23T12:24:10.483Z` (**6.50 hours / 390.0 min**, zero human intervention) |
+| **Verified PRs Opened** | **22 / 22** ([`PR #16` through `PR #37`](https://github.com/Kuldeep-Pradhan/nightops-target-app/pulls)) — 100% passed tests, build, diff guardrails & **SonarQube Cloud Quality Gate (`OK`)** on Attempt 1 |
+| **Self-Healing Outage Resilience** | Automatically weathered a live 45-minute Wi-Fi/DNS outage across Cycles `#14`–`#17` (`ENOTFOUND api.github.com`, exponential backoff `30s → 60s → 120s → 240s`) and self-healed on Cycle `#18` |
+| **Total Tirion Coding Cost** | **`$0.3207`** across all 22 remediated modules (`2,471,233` input / `15,961` output tokens) |
+
+- [`runs/nightshift-official-6h/night-shift.log`](./runs/nightshift-official-6h/night-shift.log) — Human-readable timestamped log across the full 6.5-hour shift (`353` events).
+- [`runs/nightshift-official-6h/morning-report.md`](./runs/nightshift-official-6h/morning-report.md) & [`morning-report.html`](./runs/nightshift-official-6h/morning-report.html) (also mirrored at [`reports/morning-report.html`](./reports/morning-report.html)) — Honest Morning Handover Brief summarizing all 22 verified PRs, rollbacks, and recovery receipts.
+- [`runs/nightshift-official-6h/ledger.json`](./runs/nightshift-official-6h/ledger.json) — Atomic idempotency ledger (every task state, commit SHA, PR URL, Tirion session ID, and token cost).
+- [`runs/nightshift-official-6h/shift.jsonl`](./runs/nightshift-official-6h/shift.jsonl) — Structured, secret-redacted JSONL event stream.
+- [`runs/nightshift-official-6h/omega-workflow-runs.json`](./runs/nightshift-official-6h/omega-workflow-runs.json) — Durable Omega workflow superstep checkpoint store.
 
 ---
 

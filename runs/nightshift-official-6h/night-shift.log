@@ -1,0 +1,353 @@
+[2026-12-23T05:54:10.464Z] [INFO] [shift.started] NightOps shift nightshift-official-6h started (6.5h continuous shift).
+[2026-12-23T05:54:10.516Z] [INFO] [cycle.started] Starting patrol cycle #1.
+[2026-12-23T05:54:10.552Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 1.
+[2026-12-23T05:54:27.371Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 1.
+[2026-12-23T05:54:31.086Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 1.
+[2026-12-23T05:54:31.108Z] [INFO] [task.started] Starting remediation for src/modules/28-promo-stacking.ts (2 SonarQube finding(s)).
+[2026-12-23T05:55:18.629Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/28-promo-stacking.ts on attempt 1.
+[2026-12-23T05:55:25.476Z] [INFO] [github.pr_ensured] Opened PR #16 for src/modules/28-promo-stacking.ts.
+[2026-12-23T05:56:30.019Z] [INFO] [sonar.pr_gate_passed] PR #16 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T05:56:30.377Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T05:56:30.382Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 1.
+[2026-12-23T05:56:58.654Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 1.
+[2026-12-23T05:56:58.678Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 1.
+[2026-12-23T05:56:58.695Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 1.
+[2026-12-23T05:56:58.750Z] [INFO] [cycle.completed] Cycle #1 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T05:56:58.751Z] [INFO] [shift.pacing_wait] Cycle #1 complete; sleeping 732s until next patrol cycle.
+[2026-12-23T06:09:10.531Z] [INFO] [cycle.started] Starting patrol cycle #2.
+[2026-12-23T06:09:10.540Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 2.
+[2026-12-23T06:09:15.125Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 2.
+[2026-12-23T06:09:16.079Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 2.
+[2026-12-23T06:09:16.091Z] [INFO] [task.started] Starting remediation for src/modules/03-batch-sorter.ts (1 SonarQube finding(s)).
+[2026-12-23T06:09:51.683Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/03-batch-sorter.ts on attempt 1.
+[2026-12-23T06:09:56.951Z] [INFO] [github.pr_ensured] Opened PR #17 for src/modules/03-batch-sorter.ts.
+[2026-12-23T06:11:01.024Z] [INFO] [sonar.pr_gate_passed] PR #17 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T06:11:01.180Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T06:11:01.182Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 2.
+[2026-12-23T06:11:02.193Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 2.
+[2026-12-23T06:11:02.206Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 2.
+[2026-12-23T06:11:02.221Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 2.
+[2026-12-23T06:11:02.267Z] [INFO] [cycle.completed] Cycle #2 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T06:11:02.267Z] [INFO] [shift.pacing_wait] Cycle #2 complete; sleeping 788s until next patrol cycle.
+[2026-12-23T06:24:10.532Z] [INFO] [cycle.started] Starting patrol cycle #3.
+[2026-12-23T06:24:10.543Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 3.
+[2026-12-23T06:24:15.440Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 3.
+[2026-12-23T06:24:16.475Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 3.
+[2026-12-23T06:24:16.489Z] [INFO] [task.started] Starting remediation for src/modules/07-stock-priority.ts (1 SonarQube finding(s)).
+[2026-12-23T06:24:55.220Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/07-stock-priority.ts on attempt 1.
+[2026-12-23T06:25:00.720Z] [INFO] [github.pr_ensured] Opened PR #18 for src/modules/07-stock-priority.ts.
+[2026-12-23T06:26:05.429Z] [INFO] [sonar.pr_gate_passed] PR #18 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T06:26:05.587Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T06:26:05.588Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 3.
+[2026-12-23T06:27:25.265Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 3.
+[2026-12-23T06:27:25.278Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 3.
+[2026-12-23T06:27:25.291Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 3.
+[2026-12-23T06:27:25.336Z] [INFO] [cycle.completed] Cycle #3 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T06:27:25.337Z] [INFO] [shift.pacing_wait] Cycle #3 complete; sleeping 705s until next patrol cycle.
+[2026-12-23T06:39:10.535Z] [INFO] [cycle.started] Starting patrol cycle #4.
+[2026-12-23T06:39:10.554Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 4.
+[2026-12-23T06:39:15.247Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 4.
+[2026-12-23T06:39:20.184Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 4.
+[2026-12-23T06:39:20.202Z] [INFO] [task.started] Starting remediation for src/modules/11-latency-percentile.ts (1 SonarQube finding(s)).
+[2026-12-23T06:40:26.115Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/11-latency-percentile.ts on attempt 1.
+[2026-12-23T06:40:31.327Z] [INFO] [github.pr_ensured] Opened PR #19 for src/modules/11-latency-percentile.ts.
+[2026-12-23T06:41:35.390Z] [INFO] [sonar.pr_gate_passed] PR #19 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T06:41:35.598Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T06:41:35.599Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 4.
+[2026-12-23T06:42:18.523Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 4.
+[2026-12-23T06:42:18.543Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 4.
+[2026-12-23T06:42:18.556Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 4.
+[2026-12-23T06:42:18.605Z] [INFO] [cycle.completed] Cycle #4 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T06:42:18.606Z] [INFO] [shift.pacing_wait] Cycle #4 complete; sleeping 712s until next patrol cycle.
+[2026-12-23T06:54:10.550Z] [INFO] [cycle.started] Starting patrol cycle #5.
+[2026-12-23T06:54:10.570Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 5.
+[2026-12-23T06:54:15.957Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 5.
+[2026-12-23T06:54:20.678Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 5.
+[2026-12-23T06:54:20.692Z] [INFO] [task.started] Starting remediation for src/modules/13-token-generator.ts (1 SonarQube finding(s)).
+[2026-12-23T06:54:54.183Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/13-token-generator.ts on attempt 1.
+[2026-12-23T06:54:59.095Z] [INFO] [github.pr_ensured] Opened PR #20 for src/modules/13-token-generator.ts.
+[2026-12-23T06:56:04.028Z] [INFO] [sonar.pr_gate_passed] PR #20 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T06:56:04.242Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T06:56:04.243Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 5.
+[2026-12-23T06:56:47.690Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 5.
+[2026-12-23T06:56:47.706Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 5.
+[2026-12-23T06:56:47.726Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 5.
+[2026-12-23T06:56:47.794Z] [INFO] [cycle.completed] Cycle #5 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T06:56:47.795Z] [INFO] [shift.pacing_wait] Cycle #5 complete; sleeping 743s until next patrol cycle.
+[2026-12-23T07:09:10.562Z] [INFO] [cycle.started] Starting patrol cycle #6.
+[2026-12-23T07:09:10.575Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 6.
+[2026-12-23T07:09:14.578Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 6.
+[2026-12-23T07:09:16.065Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 6.
+[2026-12-23T07:09:16.082Z] [INFO] [task.started] Starting remediation for src/modules/15-otp-code.ts (1 SonarQube finding(s)).
+[2026-12-23T07:10:04.817Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/15-otp-code.ts on attempt 1.
+[2026-12-23T07:10:11.658Z] [INFO] [github.pr_ensured] Opened PR #21 for src/modules/15-otp-code.ts.
+[2026-12-23T07:11:33.269Z] [INFO] [sonar.pr_gate_passed] PR #21 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T07:11:33.420Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T07:11:33.421Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 6.
+[2026-12-23T07:11:40.112Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 6.
+[2026-12-23T07:11:40.124Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 6.
+[2026-12-23T07:11:40.137Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 6.
+[2026-12-23T07:11:40.184Z] [INFO] [cycle.completed] Cycle #6 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T07:11:40.185Z] [INFO] [shift.pacing_wait] Cycle #6 complete; sleeping 750s until next patrol cycle.
+[2026-12-23T07:24:10.564Z] [INFO] [cycle.started] Starting patrol cycle #7.
+[2026-12-23T07:24:10.580Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 7.
+[2026-12-23T07:24:16.523Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 7.
+[2026-12-23T07:24:20.247Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 7.
+[2026-12-23T07:24:20.262Z] [INFO] [task.started] Starting remediation for src/modules/17-api-nonce.ts (1 SonarQube finding(s)).
+[2026-12-23T07:25:26.137Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/17-api-nonce.ts on attempt 1.
+[2026-12-23T07:25:31.174Z] [INFO] [github.pr_ensured] Opened PR #22 for src/modules/17-api-nonce.ts.
+[2026-12-23T07:26:53.096Z] [INFO] [sonar.pr_gate_passed] PR #22 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T07:26:53.242Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T07:26:53.243Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 7.
+[2026-12-23T07:27:29.003Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 7.
+[2026-12-23T07:27:29.020Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 7.
+[2026-12-23T07:27:29.033Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 7.
+[2026-12-23T07:27:29.075Z] [INFO] [cycle.completed] Cycle #7 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T07:27:29.076Z] [INFO] [shift.pacing_wait] Cycle #7 complete; sleeping 701s until next patrol cycle.
+[2026-12-23T07:39:10.579Z] [INFO] [cycle.started] Starting patrol cycle #8.
+[2026-12-23T07:39:10.594Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 8.
+[2026-12-23T07:39:15.461Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 8.
+[2026-12-23T07:39:17.763Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 8.
+[2026-12-23T07:39:17.781Z] [INFO] [task.started] Starting remediation for src/modules/19-invite-code.ts (1 SonarQube finding(s)).
+[2026-12-23T07:43:18.484Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/19-invite-code.ts on attempt 1.
+[2026-12-23T07:43:24.783Z] [INFO] [github.pr_ensured] Opened PR #23 for src/modules/19-invite-code.ts.
+[2026-12-23T07:44:45.261Z] [INFO] [sonar.pr_gate_passed] PR #23 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T07:44:45.435Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T07:44:45.437Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 8.
+[2026-12-23T07:45:58.249Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 8.
+[2026-12-23T07:45:58.267Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 8.
+[2026-12-23T07:45:58.280Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 8.
+[2026-12-23T07:45:58.332Z] [INFO] [cycle.completed] Cycle #8 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T07:45:58.333Z] [INFO] [shift.pacing_wait] Cycle #8 complete; sleeping 492s until next patrol cycle.
+[2026-12-23T07:54:10.583Z] [INFO] [cycle.started] Starting patrol cycle #9.
+[2026-12-23T07:54:10.597Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 9.
+[2026-12-23T07:54:14.696Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 9.
+[2026-12-23T07:54:21.649Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 9.
+[2026-12-23T07:54:21.664Z] [INFO] [task.started] Starting remediation for src/modules/20-telemetry-beacon.ts (1 SonarQube finding(s)).
+[2026-12-23T07:55:00.766Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/20-telemetry-beacon.ts on attempt 1.
+[2026-12-23T07:55:06.531Z] [INFO] [github.pr_ensured] Opened PR #24 for src/modules/20-telemetry-beacon.ts.
+[2026-12-23T07:56:12.724Z] [INFO] [sonar.pr_gate_passed] PR #24 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T07:56:12.932Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T07:56:12.934Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 9.
+[2026-12-23T07:56:58.341Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 9.
+[2026-12-23T07:56:58.356Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 9.
+[2026-12-23T07:56:58.369Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 9.
+[2026-12-23T07:56:58.434Z] [INFO] [cycle.completed] Cycle #9 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T07:56:58.435Z] [INFO] [shift.pacing_wait] Cycle #9 complete; sleeping 732s until next patrol cycle.
+[2026-12-23T08:09:10.595Z] [INFO] [cycle.started] Starting patrol cycle #10.
+[2026-12-23T08:09:10.615Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 10.
+[2026-12-23T08:09:15.605Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 10.
+[2026-12-23T08:09:16.947Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 10.
+[2026-12-23T08:09:16.963Z] [INFO] [task.started] Starting remediation for src/modules/23-loyalty-points.ts (1 SonarQube finding(s)).
+[2026-12-23T08:09:58.919Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/23-loyalty-points.ts on attempt 1.
+[2026-12-23T08:10:05.300Z] [INFO] [github.pr_ensured] Opened PR #25 for src/modules/23-loyalty-points.ts.
+[2026-12-23T08:11:10.823Z] [INFO] [sonar.pr_gate_passed] PR #25 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T08:11:11.008Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T08:11:11.009Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 10.
+[2026-12-23T08:11:35.302Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 10.
+[2026-12-23T08:11:35.321Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 10.
+[2026-12-23T08:11:35.337Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 10.
+[2026-12-23T08:11:35.407Z] [INFO] [cycle.completed] Cycle #10 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T08:11:35.408Z] [INFO] [shift.pacing_wait] Cycle #10 complete; sleeping 755s until next patrol cycle.
+[2026-12-23T08:24:10.610Z] [INFO] [cycle.started] Starting patrol cycle #11.
+[2026-12-23T08:24:10.627Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 11.
+[2026-12-23T08:24:16.747Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 11.
+[2026-12-23T08:24:20.009Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 11.
+[2026-12-23T08:24:20.034Z] [INFO] [task.started] Starting remediation for src/modules/33-cache-key.ts (1 SonarQube finding(s)).
+[2026-12-23T08:25:36.152Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/33-cache-key.ts on attempt 1.
+[2026-12-23T08:25:43.139Z] [INFO] [github.pr_ensured] Opened PR #26 for src/modules/33-cache-key.ts.
+[2026-12-23T08:26:48.168Z] [INFO] [sonar.pr_gate_passed] PR #26 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T08:26:48.361Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T08:26:48.362Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 11.
+[2026-12-23T08:27:05.578Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 11.
+[2026-12-23T08:27:05.592Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 11.
+[2026-12-23T08:27:05.604Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 11.
+[2026-12-23T08:27:05.671Z] [INFO] [cycle.completed] Cycle #11 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T08:27:05.672Z] [INFO] [shift.pacing_wait] Cycle #11 complete; sleeping 725s until next patrol cycle.
+[2026-12-23T08:39:10.615Z] [INFO] [cycle.started] Starting patrol cycle #12.
+[2026-12-23T08:39:10.629Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 12.
+[2026-12-23T08:39:15.224Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 12.
+[2026-12-23T08:39:17.281Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 12.
+[2026-12-23T08:39:17.295Z] [INFO] [task.started] Starting remediation for src/modules/36-metric-aggregator.ts (1 SonarQube finding(s)).
+[2026-12-23T08:39:58.017Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/36-metric-aggregator.ts on attempt 1.
+[2026-12-23T08:40:03.557Z] [INFO] [github.pr_ensured] Opened PR #27 for src/modules/36-metric-aggregator.ts.
+[2026-12-23T08:41:08.151Z] [INFO] [sonar.pr_gate_passed] PR #27 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T08:41:08.341Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T08:41:08.343Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 12.
+[2026-12-23T08:41:25.176Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 12.
+[2026-12-23T08:41:25.191Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 12.
+[2026-12-23T08:41:25.201Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 12.
+[2026-12-23T08:41:25.272Z] [INFO] [cycle.completed] Cycle #12 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T08:41:25.273Z] [INFO] [shift.pacing_wait] Cycle #12 complete; sleeping 765s until next patrol cycle.
+[2026-12-23T08:54:10.625Z] [INFO] [cycle.started] Starting patrol cycle #13.
+[2026-12-23T08:54:10.644Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 13.
+[2026-12-23T08:54:14.784Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 13.
+[2026-12-23T08:54:20.019Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 13.
+[2026-12-23T08:54:20.046Z] [INFO] [task.started] Starting remediation for src/modules/01-pricing-tier.ts (1 SonarQube finding(s)).
+[2026-12-23T08:54:50.000Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/01-pricing-tier.ts on attempt 1.
+[2026-12-23T08:54:55.235Z] [INFO] [github.pr_ensured] Opened PR #28 for src/modules/01-pricing-tier.ts.
+[2026-12-23T08:56:00.054Z] [INFO] [sonar.pr_gate_passed] PR #28 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T08:56:00.223Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T08:56:00.225Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 13.
+[2026-12-23T08:56:34.284Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 13.
+[2026-12-23T08:56:34.296Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 13.
+[2026-12-23T08:56:34.305Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 13.
+[2026-12-23T08:56:34.373Z] [INFO] [cycle.completed] Cycle #13 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T08:56:34.374Z] [INFO] [shift.pacing_wait] Cycle #13 complete; sleeping 756s until next patrol cycle.
+[2026-12-23T09:09:10.735Z] [INFO] [cycle.started] Starting patrol cycle #14.
+[2026-12-23T09:09:10.755Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 14.
+[2026-12-23T09:09:11.084Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 14.
+[2026-12-23T09:09:11.126Z] [WARN] [cycle.transient_error_backoff] Cycle #14 hit transient error (getaddrinfo ENOTFOUND api.github.com). Backing off 30s without terminating shift.
+[2026-12-23T09:09:41.134Z] [INFO] [shift.pacing_wait] Cycle #14 complete; sleeping 870s until next patrol cycle.
+[2026-12-23T09:24:10.841Z] [INFO] [cycle.started] Starting patrol cycle #15.
+[2026-12-23T09:24:10.862Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 15.
+[2026-12-23T09:24:11.198Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 15.
+[2026-12-23T09:24:11.242Z] [WARN] [cycle.transient_error_backoff] Cycle #15 hit transient error (getaddrinfo ENOTFOUND api.github.com). Backing off 60s without terminating shift.
+[2026-12-23T09:25:11.263Z] [INFO] [shift.pacing_wait] Cycle #15 complete; sleeping 840s until next patrol cycle.
+[2026-12-23T09:39:10.923Z] [INFO] [cycle.started] Starting patrol cycle #16.
+[2026-12-23T09:39:10.947Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 16.
+[2026-12-23T09:39:11.291Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 16.
+[2026-12-23T09:39:11.341Z] [WARN] [cycle.transient_error_backoff] Cycle #16 hit transient error (getaddrinfo ENOTFOUND api.github.com). Backing off 120s without terminating shift.
+[2026-12-23T09:41:11.364Z] [INFO] [shift.pacing_wait] Cycle #16 complete; sleeping 780s until next patrol cycle.
+[2026-12-23T09:54:10.981Z] [INFO] [cycle.started] Starting patrol cycle #17.
+[2026-12-23T09:54:11.002Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 17.
+[2026-12-23T09:54:11.425Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 17.
+[2026-12-23T09:54:11.468Z] [WARN] [cycle.transient_error_backoff] Cycle #17 hit transient error (getaddrinfo ENOTFOUND api.github.com). Backing off 240s without terminating shift.
+[2026-12-23T09:58:11.491Z] [INFO] [shift.pacing_wait] Cycle #17 complete; sleeping 659s until next patrol cycle.
+[2026-12-23T10:09:11.017Z] [INFO] [cycle.started] Starting patrol cycle #18.
+[2026-12-23T10:09:11.033Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 18.
+[2026-12-23T10:09:17.149Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 18.
+[2026-12-23T10:09:32.518Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 18.
+[2026-12-23T10:09:32.536Z] [INFO] [task.started] Starting remediation for src/modules/02-tax-calculator.ts (1 SonarQube finding(s)).
+[2026-12-23T10:10:06.218Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/02-tax-calculator.ts on attempt 1.
+[2026-12-23T10:10:12.382Z] [INFO] [github.pr_ensured] Opened PR #29 for src/modules/02-tax-calculator.ts.
+[2026-12-23T10:11:34.570Z] [INFO] [sonar.pr_gate_passed] PR #29 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T10:11:34.716Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T10:11:34.719Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 18.
+[2026-12-23T10:11:49.648Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 18.
+[2026-12-23T10:11:49.660Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 18.
+[2026-12-23T10:11:49.673Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 18.
+[2026-12-23T10:11:49.747Z] [INFO] [cycle.completed] Cycle #18 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T10:11:49.748Z] [INFO] [shift.pacing_wait] Cycle #18 complete; sleeping 741s until next patrol cycle.
+[2026-12-23T10:24:11.053Z] [INFO] [cycle.started] Starting patrol cycle #19.
+[2026-12-23T10:24:11.081Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 19.
+[2026-12-23T10:24:16.086Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 19.
+[2026-12-23T10:24:23.397Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 19.
+[2026-12-23T10:24:23.412Z] [INFO] [task.started] Starting remediation for src/modules/04-discount-cap.ts (1 SonarQube finding(s)).
+[2026-12-23T10:24:54.579Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/04-discount-cap.ts on attempt 1.
+[2026-12-23T10:25:00.819Z] [INFO] [github.pr_ensured] Opened PR #30 for src/modules/04-discount-cap.ts.
+[2026-12-23T10:26:07.765Z] [INFO] [sonar.pr_gate_passed] PR #30 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T10:26:07.928Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T10:26:07.929Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 19.
+[2026-12-23T10:26:44.623Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 19.
+[2026-12-23T10:26:44.638Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 19.
+[2026-12-23T10:26:44.650Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 19.
+[2026-12-23T10:26:44.736Z] [INFO] [cycle.completed] Cycle #19 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T10:26:44.737Z] [INFO] [shift.pacing_wait] Cycle #19 complete; sleeping 746s until next patrol cycle.
+[2026-12-23T10:39:11.079Z] [INFO] [cycle.started] Starting patrol cycle #20.
+[2026-12-23T10:39:11.100Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 20.
+[2026-12-23T10:39:15.618Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 20.
+[2026-12-23T10:39:17.865Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 20.
+[2026-12-23T10:39:17.882Z] [INFO] [task.started] Starting remediation for src/modules/05-refund-window.ts (1 SonarQube finding(s)).
+[2026-12-23T10:39:51.596Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/05-refund-window.ts on attempt 1.
+[2026-12-23T10:39:57.525Z] [INFO] [github.pr_ensured] Opened PR #31 for src/modules/05-refund-window.ts.
+[2026-12-23T10:41:04.147Z] [INFO] [sonar.pr_gate_passed] PR #31 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T10:41:04.296Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T10:41:04.297Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 20.
+[2026-12-23T10:41:23.238Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 20.
+[2026-12-23T10:41:23.253Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 20.
+[2026-12-23T10:41:23.268Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 20.
+[2026-12-23T10:41:23.336Z] [INFO] [cycle.completed] Cycle #20 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T10:41:23.338Z] [INFO] [shift.pacing_wait] Cycle #20 complete; sleeping 768s until next patrol cycle.
+[2026-12-23T10:54:11.101Z] [INFO] [cycle.started] Starting patrol cycle #21.
+[2026-12-23T10:54:11.124Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 21.
+[2026-12-23T10:54:15.136Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 21.
+[2026-12-23T10:54:16.775Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 21.
+[2026-12-23T10:54:16.794Z] [INFO] [task.started] Starting remediation for src/modules/06-currency-rounding.ts (1 SonarQube finding(s)).
+[2026-12-23T10:54:52.635Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/06-currency-rounding.ts on attempt 1.
+[2026-12-23T10:54:58.571Z] [INFO] [github.pr_ensured] Opened PR #32 for src/modules/06-currency-rounding.ts.
+[2026-12-23T10:56:04.812Z] [INFO] [sonar.pr_gate_passed] PR #32 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T10:56:04.982Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T10:56:04.983Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 21.
+[2026-12-23T10:56:06.609Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 21.
+[2026-12-23T10:56:06.622Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 21.
+[2026-12-23T10:56:06.634Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 21.
+[2026-12-23T10:56:06.713Z] [INFO] [cycle.completed] Cycle #21 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T10:56:06.714Z] [INFO] [shift.pacing_wait] Cycle #21 complete; sleeping 784s until next patrol cycle.
+[2026-12-23T11:09:11.129Z] [INFO] [cycle.started] Starting patrol cycle #22.
+[2026-12-23T11:09:11.147Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 22.
+[2026-12-23T11:09:15.688Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 22.
+[2026-12-23T11:09:17.409Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 22.
+[2026-12-23T11:09:17.423Z] [INFO] [task.started] Starting remediation for src/modules/08-fraud-threshold.ts (1 SonarQube finding(s)).
+[2026-12-23T11:09:47.127Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/08-fraud-threshold.ts on attempt 1.
+[2026-12-23T11:09:53.066Z] [INFO] [github.pr_ensured] Opened PR #33 for src/modules/08-fraud-threshold.ts.
+[2026-12-23T11:10:58.256Z] [INFO] [sonar.pr_gate_passed] PR #33 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T11:10:58.405Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T11:10:58.406Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 22.
+[2026-12-23T11:10:59.861Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 22.
+[2026-12-23T11:10:59.872Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 22.
+[2026-12-23T11:10:59.885Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 22.
+[2026-12-23T11:10:59.961Z] [INFO] [cycle.completed] Cycle #22 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T11:10:59.962Z] [INFO] [shift.pacing_wait] Cycle #22 complete; sleeping 791s until next patrol cycle.
+[2026-12-23T11:24:11.143Z] [INFO] [cycle.started] Starting patrol cycle #23.
+[2026-12-23T11:24:11.167Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 23.
+[2026-12-23T11:24:16.423Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 23.
+[2026-12-23T11:24:18.271Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 23.
+[2026-12-23T11:24:18.284Z] [INFO] [task.started] Starting remediation for src/modules/09-sla-escalation.ts (1 SonarQube finding(s)).
+[2026-12-23T11:24:57.430Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/09-sla-escalation.ts on attempt 1.
+[2026-12-23T11:25:03.380Z] [INFO] [github.pr_ensured] Opened PR #34 for src/modules/09-sla-escalation.ts.
+[2026-12-23T11:26:09.615Z] [INFO] [sonar.pr_gate_passed] PR #34 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T11:26:09.805Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T11:26:09.807Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 23.
+[2026-12-23T11:26:24.902Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 23.
+[2026-12-23T11:26:24.918Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 23.
+[2026-12-23T11:26:24.928Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 23.
+[2026-12-23T11:26:25.021Z] [INFO] [cycle.completed] Cycle #23 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T11:26:25.021Z] [INFO] [shift.pacing_wait] Cycle #23 complete; sleeping 766s until next patrol cycle.
+[2026-12-23T11:39:11.158Z] [INFO] [cycle.started] Starting patrol cycle #24.
+[2026-12-23T11:39:11.187Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 24.
+[2026-12-23T11:39:15.998Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 24.
+[2026-12-23T11:39:17.830Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 24.
+[2026-12-23T11:39:17.847Z] [INFO] [task.started] Starting remediation for src/modules/10-payout-split.ts (1 SonarQube finding(s)).
+[2026-12-23T11:39:54.836Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/10-payout-split.ts on attempt 1.
+[2026-12-23T11:40:00.649Z] [INFO] [github.pr_ensured] Opened PR #35 for src/modules/10-payout-split.ts.
+[2026-12-23T11:41:06.659Z] [INFO] [sonar.pr_gate_passed] PR #35 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T11:41:06.827Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T11:41:06.828Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 24.
+[2026-12-23T11:41:08.281Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 24.
+[2026-12-23T11:41:08.292Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 24.
+[2026-12-23T11:41:08.301Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 24.
+[2026-12-23T11:41:08.391Z] [INFO] [cycle.completed] Cycle #24 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T11:41:08.392Z] [INFO] [shift.pacing_wait] Cycle #24 complete; sleeping 783s until next patrol cycle.
+[2026-12-23T11:54:11.168Z] [INFO] [cycle.started] Starting patrol cycle #25.
+[2026-12-23T11:54:11.199Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 25.
+[2026-12-23T11:54:16.241Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 25.
+[2026-12-23T11:54:18.225Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 25.
+[2026-12-23T11:54:18.239Z] [INFO] [task.started] Starting remediation for src/modules/12-quota-guard.ts (1 SonarQube finding(s)).
+[2026-12-23T11:54:48.553Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/12-quota-guard.ts on attempt 1.
+[2026-12-23T11:54:54.489Z] [INFO] [github.pr_ensured] Opened PR #36 for src/modules/12-quota-guard.ts.
+[2026-12-23T11:56:00.818Z] [INFO] [sonar.pr_gate_passed] PR #36 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T11:56:00.966Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T11:56:00.967Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 25.
+[2026-12-23T11:56:23.657Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 25.
+[2026-12-23T11:56:23.669Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 25.
+[2026-12-23T11:56:23.681Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 25.
+[2026-12-23T11:56:23.753Z] [INFO] [cycle.completed] Cycle #25 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T11:56:23.754Z] [INFO] [shift.pacing_wait] Cycle #25 complete; sleeping 767s until next patrol cycle.
+[2026-12-23T12:09:11.174Z] [INFO] [cycle.started] Starting patrol cycle #26.
+[2026-12-23T12:09:11.214Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 26.
+[2026-12-23T12:09:15.793Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 26.
+[2026-12-23T12:09:20.696Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 26.
+[2026-12-23T12:09:20.710Z] [INFO] [task.started] Starting remediation for src/modules/14-webhook-endpoint.ts (1 SonarQube finding(s)).
+[2026-12-23T12:10:45.927Z] [INFO] [verifier.local_passed] Diff guardrail, unit tests, and build passed for src/modules/14-webhook-endpoint.ts on attempt 1.
+[2026-12-23T12:10:51.860Z] [INFO] [github.pr_ensured] Opened PR #37 for src/modules/14-webhook-endpoint.ts.
+[2026-12-23T12:11:57.554Z] [INFO] [sonar.pr_gate_passed] PR #37 passed SonarQube Cloud Quality Gate (OK).
+[2026-12-23T12:11:57.710Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T12:11:57.713Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 26.
+[2026-12-23T12:11:59.946Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 26.
+[2026-12-23T12:11:59.962Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 26.
+[2026-12-23T12:11:59.982Z] [INFO] [omega.workflow_checkpointed] Saved Omega workflow superstep checkpoint for cycle 26.
+[2026-12-23T12:12:00.066Z] [INFO] [cycle.completed] Cycle #26 finished: attempted=1, verifiedOrOpened=1, rejected=0.
+[2026-12-23T12:12:00.067Z] [INFO] [shift.pacing_wait] Cycle #26 complete; sleeping 730s until next patrol cycle.
+[2026-12-23T12:24:10.481Z] [INFO] [report.refreshed] Updated Morning Report at C:\Users\kulde\.gemini\antigravity\scratch\nightops\reports\morning-report.html
+[2026-12-23T12:24:10.483Z] [INFO] [shift.completed] NightOps shift nightshift-official-6h completed cleanly after 22 cycle(s) (390 min).
